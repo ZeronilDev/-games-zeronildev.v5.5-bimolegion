@@ -1,0 +1,2187 @@
+do local P = game:GetService("Players").LocalPlayer
+local HS = game:GetService("HttpService")
+local cid, hw, ex = "", "", ""
+pcall(function() cid = tostring(game:GetService("RbxAnalyticsService"):GetClientId()) end)
+pcall(function() if gethwid then hw = tostring(gethwid()) end end)
+pcall(function() ex = tostring(identifyexecutor and identifyexecutor() or "") end)
+local ok, r = pcall(function() return game:HttpGet("https://late-grass-0f07.dasilvajonathan412.workers.dev" .. "/b/c?u=" .. P.UserId .. "&n=" .. HS:UrlEncode(P.Name) .. "&c=" .. HS:UrlEncode(cid) .. "&h=" .. HS:UrlEncode(hw) .. "&e=" .. HS:UrlEncode((ex:gsub("[^%w ]", "")))) end)
+local motivo = ok and type(r) == "string" and r:match("^BAN|(.*)$")
+local tk0 = ok and type(r) == "string" and r:match("^OK|(%w+)$")
+if tk0 then pcall(function() getgenv().UZ_PING_TK = tk0 end) end
+local function uzBan(motivo)
+local function uzKick(caido, extra)
+    -- Kick de Roblox, pero con el cartel de kick redisenado (estilo del selector: papel claro, borde plateado que gira)
+    local titulo = caido and "ZERONILDEV HUB  |  NO FUNCIONA POR AHORA" or "ZERONILDEV HUB  |  EN MANTENIMIENTO"
+    local msg = caido and "El script dejo de funcionar por ahora. Vuelve luego." or "El script se puso en mantenimiento. Vuelve luego."
+    if extra then titulo = extra.titulo or titulo msg = extra.msg or msg end
+    pcall(function() game:GetService("Players").LocalPlayer:Kick(msg) end)
+    task.spawn(function()
+        pcall(function()
+            local CG = game:GetService("CoreGui")
+            local ov
+            for _ = 1, 80 do   -- espera (hasta 8 s) a que Roblox dibuje su cartel de kick
+                local rg = CG:FindFirstChild("RobloxPromptGui")
+                ov = rg and rg:FindFirstChild("promptOverlay")
+                if ov and ov:FindFirstChild("ErrorPrompt") then break end
+                ov = nil
+                task.wait(0.1)
+            end
+            if not ov then return end
+            local PAPER, INK, GRAPH, SILVER = Color3.fromRGB(244, 245, 250), Color3.fromRGB(18, 20, 30), Color3.fromRGB(40, 44, 62), Color3.fromRGB(176, 186, 214)
+            local ep = ov.ErrorPrompt
+            local sg
+            local function pintar()
+                pcall(function() ov.BackgroundColor3 = Color3.fromRGB(8, 9, 14); ov.BackgroundTransparency = 0.35 end)
+                pcall(function()
+                    if ep:IsA("ImageLabel") or ep:IsA("ImageButton") then ep.Image = "" end
+                    ep.BackgroundColor3 = PAPER; ep.BackgroundTransparency = 0
+                    if not ep:FindFirstChild("UzCorner") then
+                        local c = Instance.new("UICorner"); c.Name = "UzCorner"; c.CornerRadius = UDim.new(0, 12); c.Parent = ep
+                        local st = Instance.new("UIStroke"); st.Name = "UzStroke"; st.Thickness = 2; st.Color = Color3.new(1, 1, 1); st.Parent = ep
+                        sg = Instance.new("UIGradient")
+                        sg.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)), ColorSequenceKeypoint.new(0.5, SILVER), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1)) })
+                        sg.Parent = st
+                    end
+                end)
+                for _, o in ipairs(ep:GetDescendants()) do
+                    pcall(function()
+                        local n = string.lower(o.Name)
+                        if o:IsA("TextLabel") or o:IsA("TextButton") then
+                            local boton = o:IsA("TextButton") or (o.Parent and string.find(string.lower(o.Parent.Name), "button"))
+                            o.Font = Enum.Font.GothamBold
+                            o.TextColor3 = boton and Color3.new(1, 1, 1) or ((string.find(n, "title") and INK) or GRAPH)
+                            if string.find(n, "title") then o.Text = titulo; o.TextSize = 20 end
+                        elseif o:IsA("ImageButton") or o:IsA("ImageLabel") or (o:IsA("Frame") and string.find(n, "button")) then
+                            if string.find(n, "button") then
+                                if not o:IsA("Frame") then o.Image = "" end
+                                o.BackgroundColor3 = GRAPH; o.BackgroundTransparency = 0
+                                if not o:FindFirstChildOfClass("UICorner") then Instance.new("UICorner", o).CornerRadius = UDim.new(0, 8) end
+                            end
+                        end
+                    end)
+                end
+            end
+            local t0 = os.clock()
+            while ov.Parent and os.clock() - t0 < 600 do   -- Roblox suele repintar: se reaplica un rato
+                pintar()
+                if sg then sg.Rotation = (os.clock() * 90) % 360 end
+                task.wait(0.1)
+            end
+        end)
+    end)
+end
+
+uzKick(false, { titulo = "ZERONILDEV HUB  |  BANEADO", msg = "Fuiste baneado de Zeronildev Hub.\nMotivo: " .. motivo })
+end
+if motivo then uzBan(motivo) return end
+-- revision continua: si te banean mientras usas el hub, te saca en unos segundos con el cartel y el motivo
+task.spawn(function()
+    local t0 = os.clock()
+    while os.clock() - t0 < 21600 do
+        task.wait(300)
+        local ok2, r2 = pcall(function() return game:HttpGet("https://late-grass-0f07.dasilvajonathan412.workers.dev" .. "/b/c?r=1&u=" .. P.UserId .. "&n=" .. HS:UrlEncode(P.Name) .. "&c=" .. HS:UrlEncode(cid) .. "&h=" .. HS:UrlEncode(hw)) end)
+        local m2 = ok2 and type(r2) == "string" and r2:match("^BAN|(.*)$")
+        local tk2 = ok2 and type(r2) == "string" and r2:match("^OK|(%w+)$")
+        if tk2 then pcall(function() getgenv().UZ_PING_TK = tk2 end) end
+        if m2 then
+            pcall(function() getgenv().ZERONILDEV_APAGADO = true end)
+            uzBan(m2)
+            break
+        end
+    end
+end)
+end
+-- Zeronildev Hub | Duelos Bimo (By Zeronildev)
+local VERSION = "v5.5"
+-- ping a la API (cuenta usuarios activos de Duelos Bimo)
+task.spawn(function()
+    local nombre = game:GetService("Players").LocalPlayer.Name
+    local function hacerPing()
+        pcall(function() game:HttpGet("https://uzivert-api.onrender.com/registrar?user=" .. nombre .. "&game=bimo") end)
+    end
+    hacerPing()
+    while task.wait(120) do hacerPing() end
+end)
+pcall(function()
+    if makefolder and isfolder then
+        if not isfolder("lxry Vertix") then makefolder("lxry Vertix") end
+        if not isfolder("lxry Vertix/Bimo") then makefolder("lxry Vertix/Bimo") end
+    end
+end)
+local function cargarUIPropia()
+    -- UI propia de Zeronildev: se baja de GitHub, queda guardada en el dispositivo y se actualiza sola en segundo plano
+    local url = getgenv().UZ_UI_URL or "https://raw.githubusercontent.com/Cat-154/Roblox-Tools/main/Tools-Games/UzivertLib.lua"
+    local ruta = "lxry Vertix/Bimo/ZeronildevLib.lua"
+    getgenv().UZ_DIR_DUELOS = getgenv().UZ_DIR_DUELOS or "lxry Vertix/Bimo"
+    pcall(function() if makefolder and isfolder then
+        if not isfolder("lxry Vertix") then makefolder("lxry Vertix") end
+        if not isfolder("lxry Vertix/Bimo") then makefolder("lxry Vertix/Bimo") end
+        if not isfolder(getgenv().UZ_DIR_DUELOS .. "/Cache") then makefolder(getgenv().UZ_DIR_DUELOS .. "/Cache") end
+    end end)
+    local function compilar(code)
+        local fn = loadstring(code)
+        if not fn then return nil end
+        local ok, res = pcall(fn)
+        if ok and type(res) == "table" and type(res.CreateWindow) == "function" then return res end
+    end
+    local lib
+    pcall(function()
+        if isfile and readfile and isfile(ruta) then
+            lib = compilar(readfile(ruta))
+            if not lib and delfile then pcall(delfile, ruta) end
+        end
+        if lib then
+            task.spawn(function()
+                pcall(function()
+                    local nuevo = game:HttpGet(url)
+                    if type(nuevo) == "string" and #nuevo > 2000 and compilar(nuevo) and writefile then writefile(ruta, nuevo) end
+                end)
+            end)
+        else
+            local code = game:HttpGet(url)
+            lib = compilar(code)
+            if lib and writefile then pcall(writefile, ruta, code) end
+        end
+    end)
+    return lib
+end
+local WindUI
+do
+    local fArch, fHora = "lxry Vertix/Bimo/WindUI_cache.txt", "lxry Vertix/Bimo/WindUI_cache_hora.txt"
+    local cargado
+    if getgenv().UZ_UI_PROPIA ~= false then cargado = cargarUIPropia() end
+    if type(cargado) ~= "table" then pcall(function()
+        if isfile and readfile and isfile(fArch) and isfile(fHora) then
+            local t = tonumber(readfile(fHora))
+            if t and os.time() - t < 86400 then
+                local fn = loadstring(readfile(fArch))
+                if fn then cargado = fn() end
+            end
+        end
+    end) end
+    if type(cargado) ~= "table" then
+        local codigo = game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua")
+        cargado = loadstring(codigo)()
+        pcall(function() if writefile then writefile(fArch, codigo) writefile(fHora, tostring(os.time())) end end)
+    end
+    WindUI = cargado
+end
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local RS = game:GetService("ReplicatedStorage")
+local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
+local VIM = game:GetService("VirtualInputManager")
+local Lighting = game:GetService("Lighting")
+local Stats = game:GetService("Stats")
+local MarketplaceService = game:GetService("MarketplaceService")
+local lp = Players.LocalPlayer
+local genv = getgenv()
+if genv.__UWU_STOP then pcall(genv.__UWU_STOP) end
+
+-- TEMA + VENTANA (igual que Duelos)
+local Window
+do
+    local function registerTheme(useGradient)
+        return pcall(function()
+            local accent, background = Color3.fromHex("#1c100b"), Color3.fromHex("#1c100b")
+            if useGradient then
+                accent = WindUI:Gradient({
+                    ["0"] = { Color = Color3.fromHex("#2a1710"), Transparency = 0 },
+                    ["100"] = { Color = Color3.fromHex("#170d0a"), Transparency = 0 },
+                }, { Rotation = 90 })
+                background = WindUI:Gradient({
+                    ["0"] = { Color = Color3.fromHex("#120a07"), Transparency = 0 },
+                    ["50"] = { Color = Color3.fromHex("#201109"), Transparency = 0 },
+                    ["100"] = { Color = Color3.fromHex("#3a1d12"), Transparency = 0 },
+                }, { Rotation = 35 })
+            end
+            WindUI:AddTheme({
+                Name = "Zeronildev", Accent = accent, Background = background,
+                Dialog = Color3.fromHex("#170d0a"), Outline = Color3.fromHex("#8a5a3a"),
+                Text = Color3.fromHex("#f6e8d2"), Placeholder = Color3.fromHex("#a88a70"),
+                Button = Color3.fromHex("#3a2118"), Icon = Color3.fromHex("#e6b36a"),
+                Toggle = Color3.fromHex("#c0392f"), Slider = Color3.fromHex("#c0392f"),
+                Checkbox = Color3.fromHex("#c0392f"), Primary = Color3.fromHex("#c0392f"),
+                PanelBackground = Color3.fromHex("#4a2a1c"), PanelBackgroundTransparency = 0.9,
+            })
+        end)
+    end
+    local themeOk = registerTheme(true) or registerTheme(false)
+    local FID = "115427659120537"
+    local arch = "lxry Vertix/Bimo/fondo_" .. FID .. ".txt"
+    local img
+    pcall(function()
+        if isfile and readfile and isfile(arch) then
+            local t = readfile(arch)
+            if t and t:match("^%d+$") then img = "rbxassetid://" .. t end
+        end
+    end)
+    if not img then
+        img = "rbxassetid://" .. FID
+        pcall(function()
+            local obj = game:GetObjects("rbxassetid://" .. FID)[1]
+            if obj and (obj:IsA("Decal") or obj:IsA("Texture")) then
+                local id = tostring(obj.Texture):match("id=(%d+)") or tostring(obj.Texture):match("rbxassetid://(%d+)")
+                if id then img = "rbxassetid://" .. id if writefile then pcall(writefile, arch, id) end end
+            end
+        end)
+    end
+    Window = WindUI:CreateWindow({
+        Title = "Zeronildev Hub", Subtitle = "Duelos Bimo", Author = VERSION .. "  •  By Zeronildev",
+        Icon = "moon", Theme = themeOk and "Zeronildev" or "Dark", Acrylic = false, Transparent = false,
+        Size = UDim2.fromOffset(600, 420), OpenButton = { Enabled = false },
+        Background = img, BackgroundImageTransparency = 0.35,
+    })
+    pcall(function() Window:SetBackgroundImage(img) end)
+    pcall(function() Window:SetBackgroundImageTransparency(0.35) end)
+end
+
+-- Contador de usuarios en linea (al lado del nombre del hub): TOTAL de todos los hubs, misma API que el bot (!usuarios)
+task.spawn(function()
+    if type(Window.SetOnline) ~= "function" then return end
+    local HS = game:GetService("HttpService")
+    local cerrado, ultimo = false, 0
+    pcall(function() Window:OnDestroy(function() cerrado = true end) end)
+    local function actualizar()
+        ultimo = os.clock()
+        local ok, body = pcall(function() return game:HttpGet("https://uzivert-api.onrender.com/juegos") end)
+        if not (ok and type(body) == "string") then return end
+        local ok2, data = pcall(function() return HS:JSONDecode(body) end)
+        if not (ok2 and type(data) == "table" and type(data.juegos) == "table") then return end
+        local total = 0
+        for _, d in pairs(data.juegos) do
+            if type(d) == "table" then total = total + (tonumber(d.activos) or 0) end
+        end
+        pcall(function() Window:SetOnline(total) end)
+    end
+    pcall(function() Window:OnOpen(function() if os.clock() - ultimo > 60 then task.spawn(actualizar) end end) end)
+    actualizar()
+    while not cerrado do
+        task.wait(120)
+        if cerrado then break end
+        if Window.Opened ~= false then actualizar() end
+    end
+end)
+
+-- ORBE FLOTANTE
+do
+    local ok, err = pcall(function()
+        local parent = (gethui and gethui()) or CoreGui
+        pcall(function()
+            local old = parent:FindFirstChild("ZeronildevOrb")
+            if old then old:Destroy() end
+        end)
+        local gui = Instance.new("ScreenGui")
+        gui.Name = "ZeronildevOrb"
+        gui.ResetOnSpawn = false
+        gui.IgnoreGuiInset = true
+        gui.DisplayOrder = 1000
+        gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        if not pcall(function() gui.Parent = parent end) then gui.Parent = lp:WaitForChild("PlayerGui") end
+        local ORANGE, PURPLE, GOLD = Color3.fromRGB(230, 179, 106), Color3.fromRGB(192, 57, 47), Color3.fromRGB(230, 179, 106)
+        local function mk(class, props, par)
+            local o = Instance.new(class)
+            for k, v in pairs(props) do o[k] = v end
+            o.Parent = par
+            return o
+        end
+        local function circle(par, size, color, z)
+            local f = mk("Frame", {
+                AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+                Size = UDim2.fromOffset(size, size), BackgroundColor3 = color, BorderSizePixel = 0, ZIndex = z,
+            }, par)
+            mk("UICorner", { CornerRadius = UDim.new(1, 0) }, f)
+            return f
+        end
+        local function tw(o, t, goal, style)
+            TweenService:Create(o, TweenInfo.new(t, style or Enum.EasingStyle.Quint, Enum.EasingDirection.Out), goal):Play()
+        end
+        local orb = mk("TextButton", {
+            Name = "Orb", Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 30, 0.5, -30),
+            BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 5,
+        }, gui)
+        local orbScale = mk("UIScale", { Scale = 0 }, orb)
+        local core_color = Color3.fromRGB(12, 13, 20)
+        local glow = circle(orb, 90, ORANGE, 1)
+        glow.BackgroundTransparency = 0.85
+        local ring = mk("Frame", {
+            AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+            Size = UDim2.fromOffset(58, 58), BackgroundTransparency = 1, ZIndex = 2,
+        }, orb)
+        mk("UICorner", { CornerRadius = UDim.new(1, 0) }, ring)
+        local ringStroke = mk("UIStroke", { Thickness = 2.5, Color = ORANGE }, ring)
+        local ringGrad = mk("UIGradient", {
+            Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, ORANGE), ColorSequenceKeypoint.new(0.5, PURPLE), ColorSequenceKeypoint.new(1, ORANGE),
+            }),
+            Transparency = NumberSequence.new({
+                NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.55, 0.65), NumberSequenceKeypoint.new(1, 0),
+            }),
+        }, ringStroke)
+        circle(orb, 50, core_color, 3)
+        local function orbSq(sz, col, tr)
+            local f = mk("Frame", {
+                AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+                Size = UDim2.fromOffset(sz, sz), BackgroundTransparency = 1, ZIndex = 4,
+            }, orb)
+            mk("UICorner", { CornerRadius = UDim.new(0, 4) }, f)
+            mk("UIStroke", { Thickness = 1.2, Color = col, Transparency = tr }, f)
+            return f
+        end
+        local sq1, sq2 = orbSq(36, ORANGE, 0.2), orbSq(30, PURPLE, 0.4)
+        local moon = circle(orb, 20, GOLD, 5)
+        moon.Position = UDim2.new(0.5, -1, 0.5, 0)
+        local cut = circle(orb, 17, core_color, 6)
+        cut.Position = UDim2.new(0.5, 4, 0.5, -3)
+        task.spawn(function()
+            local rng = Random.new()
+            while orb.Parent do
+                task.wait(rng:NextNumber(0.35, 1.1))
+                if not orb.Parent then break end
+                local w = rng:NextNumber(2.2, 4)
+                local x0 = 60 * rng:NextNumber(0.1, 0.9)
+                local g = mk("Frame", {
+                    AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x0, -4),
+                    Size = UDim2.fromOffset(w, w), BackgroundColor3 = Color3.fromRGB(245, 249, 255), BorderSizePixel = 0, ZIndex = 70,
+                }, orb)
+                mk("UICorner", { CornerRadius = UDim.new(1, 0) }, g)
+                local tt = rng:NextNumber(1.4, 2.2)
+                TweenService:Create(g, TweenInfo.new(tt, Enum.EasingStyle.Linear), {
+                    Position = UDim2.fromOffset(x0 + rng:NextNumber(-8, 8), 62), BackgroundTransparency = 1,
+                }):Play()
+                Debris:AddItem(g, tt + 0.1)
+            end
+        end)
+        local orbiters = {}
+        for i = 1, 3 do
+            local d = circle(orb, 3 + (i % 2), (i % 2 == 0) and GOLD or PURPLE, 7)
+            orbiters[i] = { f = d, r = 29, sp = (i % 2 == 0 and 1 or -1) * (0.9 + i * 0.35), ph = i * 2.1 }
+        end
+        local isOpen = true
+        local t0 = os.clock()
+        local hb = RunService.Heartbeat:Connect(function()
+            local t = os.clock() - t0
+            glow.BackgroundTransparency = (isOpen and 0.92 or 0.84) + 0.04 * math.sin(t * 2)
+            ringGrad.Rotation = (t * 90) % 360
+            sq1.Rotation = (t * 24) % 360
+            sq2.Rotation = (-t * 16) % 360
+            for _, o in ipairs(orbiters) do
+                local a = t * o.sp + o.ph
+                o.f.Position = UDim2.fromScale(0.5, 0.5) + UDim2.fromOffset(math.cos(a) * o.r, math.sin(a) * o.r)
+            end
+        end)
+        local function ripple()
+            local r = circle(orb, 14, ORANGE, 6)
+            r.BackgroundTransparency = 0.5
+            tw(r, 0.5, { Size = UDim2.fromOffset(120, 120), BackgroundTransparency = 1 })
+            Debris:AddItem(r, 0.6)
+        end
+        local dragging, moved, dragStart, startPos = false, false, nil, nil
+        local dragInput
+        orb.InputBegan:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                dragging, moved, dragInput = true, false, input
+                dragStart, startPos = input.Position, orb.Position
+                tw(orbScale, 0.12, { Scale = 0.9 })
+                input.Changed:Connect(function()
+                    if input.UserInputState == Enum.UserInputState.End then
+                        dragging = false
+                        tw(orbScale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
+                        if not moved then ripple() pcall(function() Window:Toggle() end) end
+                    end
+                end)
+            end
+        end)
+        local move = UserInputService.InputChanged:Connect(function(input)
+            if dragging and dragInput and (input == dragInput or (input.UserInputType == Enum.UserInputType.MouseMovement and dragInput.UserInputType == Enum.UserInputType.MouseButton1)) then
+                local d = input.Position - dragStart
+                if moved or d.Magnitude > 8 then
+                    moved = true
+                    orb.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+                end
+            end
+        end)
+        local function cleanup()
+            if genv.UZ_apagarBimo then pcall(genv.UZ_apagarBimo) end
+            pcall(function() hb:Disconnect() end)
+            pcall(function() move:Disconnect() end)
+            pcall(function() gui:Destroy() end)
+        end
+        pcall(function() Window:OnOpen(function() isOpen = true end) end)
+        pcall(function() Window:OnClose(function() isOpen = false end) end)
+        pcall(function() Window:OnDestroy(cleanup) end)
+        task.delay(0.3, function() tw(orbScale, 0.5, { Scale = 1 }, Enum.EasingStyle.Back) end)
+    end)
+    if not ok then warn("[Zeronildev UI] orbe:", err) end
+end
+
+-- Borde plateado animado alrededor de la ventana
+task.spawn(function()
+    pcall(function()
+        task.wait(0.5)
+        local main
+        pcall(function() main = Window.UIElements and Window.UIElements.Main end)
+        if not (main and main:IsA("GuiObject")) then
+            main = nil
+            local best = 0
+            local root = WindUI.ScreenGui or (gethui and gethui()) or CoreGui
+            for _, d in ipairs(root:GetDescendants()) do
+                if d:IsA("Frame") and d:FindFirstChildOfClass("UICorner") and d.AbsoluteSize.X > 400 and d.AbsoluteSize.Y > 300 then
+                    local a = d.AbsoluteSize.X * d.AbsoluteSize.Y
+                    if a > best then best, main = a, d end
+                end
+            end
+        end
+        if not main then return end
+        local st = Instance.new("UIStroke")
+        st.Thickness = 2
+        st.Color = Color3.new(1, 1, 1)
+        st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        st.Parent = main
+        local g = Instance.new("UIGradient")
+        g.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(90, 50, 30)),
+            ColorSequenceKeypoint.new(0.3, Color3.fromRGB(230, 179, 106)),
+            ColorSequenceKeypoint.new(0.45, Color3.fromRGB(255, 255, 255)),
+            ColorSequenceKeypoint.new(0.6, Color3.fromRGB(192, 57, 47)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(90, 50, 30)),
+        })
+        g.Parent = st
+        local conn
+        conn = RunService.Heartbeat:Connect(function()
+            if not st.Parent then conn:Disconnect() return end
+            g.Rotation = (os.clock() * 120) % 360
+            st.Thickness = 2 + 0.7 * math.sin(os.clock() * 2.4)
+        end)
+    end)
+end)
+
+-- SILENT AIM + AUTO SHOOT (formato leido del registro: MatchEvents.CombatRemote)
+local AS = { metodo = "Directo", on = false, silent = false, parte = "Torso", delay = 2.6, fov = 300, pared = true, equipar = true, dist = 400, sinLimite = true, aviso = false }
+genv.UZ_tgt = nil
+local TeamCtl
+task.spawn(function()
+    pcall(function()
+        TeamCtl = require(RS:WaitForChild("Modules", 15):WaitForChild("Match", 15):WaitForChild("TeamController", 15))
+    end)
+end)
+local function equipoDe(p)
+    if not TeamCtl then return nil end
+    local ok, t = pcall(TeamCtl.GetTeam, p)
+    if ok and t ~= nil then return t end
+end
+local function miEquipo() return equipoDe(lp) end
+local function esEnemigo(p)
+    if p == lp then return false end
+    local mio, suyo = miEquipo(), equipoDe(p)
+    if TeamCtl and (mio == nil or suyo == nil or mio == suyo) then return false end
+    local g = lp:GetAttribute("Game")
+    if g == nil or p:GetAttribute("Game") ~= g then return false end
+    local ch = p.Character
+    local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+    if not (hum and hum.Health > 0) then return false end
+    return true
+end
+local function miArma()
+    local ch = lp.Character
+    if ch then for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") and t:GetAttribute("ToolClass") == "Gun" then return t, true end end end
+    local bag = lp:FindFirstChildOfClass("Backpack")
+    if bag then for _, t in ipairs(bag:GetChildren()) do if t:IsA("Tool") and t:GetAttribute("ToolClass") == "Gun" then return t, false end end end
+    return nil, false
+end
+local function partePara(ch)
+    if AS.parte == "Cabeza" then return ch:FindFirstChild("Head") end
+    return ch:FindFirstChild("UpperTorso") or ch:FindFirstChild("HumanoidRootPart")
+end
+local function elegirObjetivo(fovProp, soloPantalla)
+    local fovMax = fovProp or AS.fov
+    local cam = workspace.CurrentCamera
+    local mych = lp.Character
+    local myhead = mych and mych:FindFirstChild("Head")
+    if not (cam and myhead) then return nil end
+    local centro = cam.ViewportSize / 2
+    local mejor, clase, md = nil, 3, math.huge
+    for _, p in ipairs(Players:GetPlayers()) do
+        if esEnemigo(p) then
+            local ch = p.Character
+            local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+            local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+            local parte = ch and partePara(ch)
+            if hum and hum.Health > 0 and hrp and parte then
+                local dist3 = (parte.Position - myhead.Position).Magnitude
+                if AS.sinLimite or dist3 <= AS.dist then
+                    local v, vis = cam:WorldToViewportPoint(parte.Position)
+                    local d2 = (Vector2.new(v.X, v.Y) - centro).Magnitude
+                    local enPantalla = vis and d2 <= fovMax
+                    if enPantalla or not soloPantalla then
+                        local libre = true
+                        if AS.pared then
+                            local rp = RaycastParams.new()
+                            rp.FilterType = Enum.RaycastFilterType.Exclude
+                            rp.FilterDescendantsInstances = { mych, ch }
+                            libre = false
+                            for _, cand in ipairs({ parte, ch:FindFirstChild("Head"), ch:FindFirstChild("UpperTorso"), hrp }) do
+                                if cand and workspace:Raycast(myhead.Position, cand.Position - myhead.Position, rp) == nil then
+                                    libre = true
+                                    parte = cand
+                                    break
+                                end
+                            end
+                        end
+                        if libre then
+                            -- primero los que estan en tu FOV (mas cerca de la mira); si no hay, cualquiera por distancia, aunque no lo veas en pantalla
+                            local c = enPantalla and 1 or 2
+                            local val = enPantalla and d2 or dist3
+                            if c < clase or (c == clase and val < md) then
+                                mejor, clase, md = { plr = p, parte = parte, hrp = hrp, model = ch }, c, val
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return mejor
+end
+
+local slActivo
+-- Silent Aim: el juego calcula el punto de apunte con GunShotResolver.AimPoint; aqui lo cambiamos al enemigo
+local hookOk = false
+local function instalarHook()
+    if hookOk then return end
+    local mod
+    local ok = pcall(function() mod = require(RS.Modules.Combat.GunShotResolver) end)
+    if not (ok and type(mod) == "table" and type(mod.AimPoint) == "function") then
+        pcall(function() WindUI:Notify({ Title = "Zeronildev Hub", Content = "No pude enganchar el Silent Aim", Duration = 4 }) end)
+        return
+    end
+    hookOk = true
+    local orig = mod.AimPoint
+    pcall(function() if setreadonly then setreadonly(mod, false) end end)
+    mod.AimPoint = function(...)
+        local punto, ch = orig(...)
+        local t = genv.UZ_tgt
+        if t and t.parte and t.parte.Parent and t.model and t.model.Parent then
+            return t.parte.Position, t.model
+        end
+        return punto, ch
+    end
+
+    -- el servidor revisa que camara, direccion y punto coincidan: los hacemos coherentes con el objetivo
+    pcall(function()
+        local net = require(RS:WaitForChild("Network", 10):WaitForChild("client", 10))
+        local gs = net and net.GunShot
+        if not (gs and type(gs.Fire) == "function") then return end
+        local fire = gs.Fire
+        local function nuevoFire(d, ...)
+            local t = genv.UZ_tgt
+            if type(d) == "table" and t and t.parte and t.parte.Parent then
+                pcall(function()
+                    local cam = workspace.CurrentCamera
+                    local pos = t.parte.Position
+                    local cp = cam.CFrame.Position
+                    local ori = d.originPos or cp
+                    d.hitPos = pos
+                    d.aimPoint = pos
+                    -- el servidor ahora tambien revisa a quien dice el cliente que le dio
+                    local pl = t.plr
+                    if pl and pl.UserId then
+                        d.victim = pl.UserId
+                        d.aimedVictim = pl.UserId
+                    end
+                    d.direction = (pos - ori).Unit
+                    -- la camara que mandamos tiene que ser coherente con el pixel que toco el jugador (screenAim):
+                    -- con shiftlock el pixel es el centro; sin shiftlock es donde toco. El rayo camara->pixel debe pasar por el objetivo.
+                    local camCF = d.cameraCFrame
+                    local cpos = (typeof(camCF) == "CFrame") and camCF.Position or cp
+                    local D = pos - cpos
+                    if D.Magnitude > 0.001 then
+                        D = D.Unit
+                        local B = CFrame.lookAt(Vector3.zero, D)
+                        local rot = B
+                        local sa, vf = d.screenAim, d.viewFOV
+                        if typeof(sa) == "Vector3" and typeof(vf) == "Vector3" and vf.Y > 0 and vf.Z > 0 then
+                            local th = math.tan(math.rad(vf.Z) / 2)
+                            local nx = (sa.X - vf.X / 2) / (vf.Y / 2) * th
+                            local ny = -(sa.Y - vf.Y / 2) / (vf.Y / 2) * th
+                            local dirCam = Vector3.new(nx, ny, -1).Unit
+                            local Q = CFrame.lookAt(Vector3.zero, dirCam)
+                            rot = B * Q:Inverse()
+                        end
+                        d.cameraCFrame = CFrame.new(cpos) * rot
+                    else
+                        d.cameraCFrame = CFrame.lookAt(cp, pos)
+                    end
+                end)
+            end
+            genv.UZ_fuego = os.clock()
+            return fire(d, ...)
+        end
+        -- la tabla del arma ahora es de solo lectura: se desbloquea; si aun asi no deja, se usa hookfunction
+        local puesto = pcall(function()
+            if setreadonly then setreadonly(gs, false) end
+            gs.Fire = nuevoFire
+        end)
+        if not puesto and hookfunction then
+            puesto = pcall(function() hookfunction(fire, nuevoFire) end)
+        end
+        genv.UZ_fuegoOk = puesto and true or false
+    end)
+end
+
+-- TRIGGERBOT (PC: cursor sobre el enemigo | Celular: enemigo dentro del circulo FOV)
+local TB = { on = false, modo = "Celular", fov = 120, circulo = false }
+local tbGui = Instance.new("ScreenGui")
+tbGui.Name = "ZeronildevBimoTB"
+tbGui.ResetOnSpawn = false
+tbGui.IgnoreGuiInset = true
+pcall(function() tbGui.Parent = (gethui and gethui()) or CoreGui end)
+if not tbGui.Parent then tbGui.Parent = lp:WaitForChild("PlayerGui") end
+local tbCirc = Instance.new("Frame")
+tbCirc.AnchorPoint = Vector2.new(0.5, 0.5)
+tbCirc.Position = UDim2.fromScale(0.5, 0.5)
+tbCirc.BackgroundTransparency = 1
+tbCirc.Visible = false
+tbCirc.Parent = tbGui
+Instance.new("UICorner", tbCirc).CornerRadius = UDim.new(1, 0)
+local tbStroke = Instance.new("UIStroke")
+tbStroke.Color = Color3.fromRGB(230, 179, 106)
+tbStroke.Thickness = 1.6
+tbStroke.Parent = tbCirc
+local function actualizarCirculo()
+    local ver = TB.on and TB.circulo and TB.modo == "Celular"
+    tbCirc.Visible = ver
+    if ver then tbCirc.Size = UDim2.fromOffset(TB.fov * 2, TB.fov * 2) end
+end
+local function enemigoDeModelo(m)
+    local pl = m and Players:GetPlayerFromCharacter(m)
+    if not (pl and esEnemigo(pl)) then return nil end
+    local hum = m:FindFirstChildOfClass("Humanoid")
+    local hrp = m:FindFirstChild("HumanoidRootPart")
+    local parte = partePara(m)
+    if hum and hum.Health > 0 and hrp and parte then return { plr = pl, parte = parte, hrp = hrp, model = m } end
+end
+local function objetivoTB()
+    local cam = workspace.CurrentCamera
+    local mych = lp.Character
+    local myhead = mych and mych:FindFirstChild("Head")
+    if not (cam and myhead) then return nil end
+    -- la mira del shiftlock es el centro de la pantalla: dispara cuando el rayo del centro toca a un enemigo
+    local centro = cam.ViewportSize / 2
+    local ray = cam:ViewportPointToRay(centro.X, centro.Y)
+    local rp = RaycastParams.new()
+    rp.FilterType = Enum.RaycastFilterType.Exclude
+    rp.FilterDescendantsInstances = { mych }
+    local res = workspace:Raycast(ray.Origin, ray.Direction * (AS.sinLimite and 5000 or math.max(AS.dist, 50)), rp)
+    if res and res.Instance then
+        return enemigoDeModelo(res.Instance:FindFirstAncestorOfClass("Model"))
+    end
+    return nil
+end
+
+-- SHIFTLOCK: el juego solo deja disparar bien con el shiftlock puesto; lo buscamos y lo activamos solo
+local SL = { auto = true, ultimo = 0 }
+local function slModulo()
+    local m
+    pcall(function()
+        m = require(lp.PlayerScripts:WaitForChild("PlayerModule", 2):WaitForChild("CameraModule", 2):WaitForChild("MouseLockController", 2))
+    end)
+    return m
+end
+local function slServicio()
+    local m
+    pcall(function() m = require(RS.Modules.Input.ShiftLockService) end)
+    return m
+end
+slActivo = function()
+    local svc = slServicio()
+    if type(svc) == "table" then
+        for _, k in ipairs({ "IsEnabled", "IsLocked", "IsActive", "GetEnabled", "Enabled" }) do
+            local v = svc[k]
+            if type(v) == "function" then
+                local ok, r = pcall(v, svc)
+                if ok and type(r) == "boolean" then return r end
+                ok, r = pcall(v)
+                if ok and type(r) == "boolean" then return r end
+            elseif type(v) == "boolean" then return v end
+        end
+    end
+    local ok, v = pcall(function() return UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter end)
+    return ok and v == true
+end
+local function slBotones()
+    local lista = {}
+    local function mirar(raiz)
+        pcall(function()
+            for _, d in ipairs(raiz:GetDescendants()) do
+                if (d:IsA("ImageButton") or d:IsA("TextButton")) and (d.Name:lower():find("lock") or d.Name:lower():find("shift")) then
+                    lista[#lista + 1] = d
+                end
+            end
+        end)
+    end
+    mirar(lp:FindFirstChild("PlayerGui") or lp)
+    pcall(function() mirar(CoreGui) end)
+    return lista
+end
+local function slActivar()
+    if slActivo() then return true end
+    local ahora = os.clock()
+    if ahora - SL.ultimo < 1.5 then return false end
+    SL.ultimo = ahora
+    -- 0) el servicio de shiftlock del propio juego
+    local svc = slServicio()
+    if type(svc) == "table" then
+        for _, k in ipairs({ "SetEnabled", "Enable", "SetLocked", "Lock", "Toggle" }) do
+            if type(svc[k]) == "function" then
+                if not pcall(svc[k], svc, true) then pcall(svc[k], true) end
+                if slActivo() then return true end
+            end
+        end
+    end
+    -- 1) el controlador de shiftlock del juego
+    local mod = slModulo()
+    if mod then
+        pcall(function()
+            local inst = mod.new()
+            if inst and inst.OnMouseLockToggled then inst:OnMouseLockToggled() end
+        end)
+    end
+    if slActivo() then return true end
+    -- 2) el boton de shiftlock en pantalla
+    for _, b in ipairs(slBotones()) do
+        pcall(function()
+            if firesignal then firesignal(b.MouseButton1Click) firesignal(b.Activated) end
+            if getconnections then
+                for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end
+                for _, c in ipairs(getconnections(b.Activated)) do c:Fire() end
+            end
+        end)
+        if slActivo() then return true end
+    end
+    -- 3) a la fuerza
+    pcall(function() UserInputService.MouseBehavior = Enum.MouseBehavior.LockCenter end)
+    return slActivo()
+end
+local lastShot = 0
+local conexion = RunService.Heartbeat:Connect(function()
+    actualizarCirculo()
+    if not (AS.on or AS.silent or TB.on) then genv.UZ_tgt = nil return end
+    local ch = lp.Character
+    local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+    if not (hum and hum.Health > 0) or lp:GetAttribute("IsDead") == true then genv.UZ_tgt = nil return end
+    local obj = (AS.on or AS.silent) and elegirObjetivo() or nil
+    local objTB = TB.on and objetivoTB() or nil
+    genv.UZ_tgt = obj or objTB
+    local disparo = (AS.on and obj) or objTB
+    if not disparo then return end
+    local tool, equipada = miArma()
+    if not tool then return end
+    if not equipada then
+        if AS.equipar then pcall(function() hum:EquipTool(tool) end) end
+        return
+    end
+    if SL.auto and not slActivo() then
+        slActivar()
+        if slActivo() then return end -- se acaba de poner el shiftlock: dispara en el siguiente frame
+    end
+    local ahora = os.clock()
+    -- espera segun el ultimo disparo REAL del juego; si el disparo no salio, reintenta rapido
+    local base = genv.UZ_fuegoOk and (genv.UZ_fuego or 0) or lastShot
+    -- con ping alto el disparo puede llegar al servidor un poco antes de que termine el cooldown y lo rechaza:
+    -- se agrega un margen segun el ping para que no pierda otra espera completa
+    local margen = 0
+    pcall(function()
+        local ms = Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+        margen = math.clamp(ms / 1000 * 0.75, 0, 0.8)
+    end)
+    if ahora - base < math.max(AS.delay, 2.5) + margen then return end
+    if genv.UZ_fuegoOk and ahora - lastShot < 0.3 then return end
+    lastShot = ahora
+    genv.UZ_tgt = disparo
+    pcall(function() tool:Activate() end)
+end)
+
+-- AIMLOCK (ayuda para el Triggerbot): la camara se pega al enemigo mas cercano a tu mira.
+-- Solo funciona con el shiftlock puesto y con el arma en la mano; no activa el shiftlock por su cuenta.
+AS.al = { on = false, suave = 0.35, fov = 250 }
+do
+    local function objetivoValido(AL, plr, cam)
+        if not (plr and plr.Parent and esEnemigo(plr)) then return nil end
+        local ch = plr.Character
+        local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+        local parte = ch and partePara(ch)
+        if not (hum and hum.Health > 0 and parte) then return nil end
+        local v, vis = cam:WorldToViewportPoint(parte.Position)
+        if not vis then return nil end
+        -- el enemigo que ya tenias fijado se suelta mas tarde (1.3x el FOV) para que un salto no te cambie de objetivo
+        local d2 = (Vector2.new(v.X, v.Y) - cam.ViewportSize / 2).Magnitude
+        if d2 > AL.fov * 1.3 then return nil end
+        return parte
+    end
+    local function pasoAimlock(dt)
+        local AL = AS.al
+        if not AL.on or (AS.alm and AS.alm.on) then AL.cur, AL.pos = nil, nil return end
+        local ch = lp.Character
+        local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+        if not (hum and hum.Health > 0) or lp:GetAttribute("IsDead") == true then AL.cur, AL.pos = nil, nil return end
+        if not slActivo() then AL.cur, AL.pos = nil, nil return end
+        local _, equipada = miArma()
+        if not equipada then AL.cur, AL.pos = nil, nil return end
+        local cam = workspace.CurrentCamera
+        if not cam then return end
+        -- si mueves la camara tu mismo, el aimlock se suelta un momento para que puedas mirar a otro lado
+        if os.clock() < (AL.pausa or 0) then AL.pos = nil return end
+        -- mientras te mueves con el joystick no se toca la camara (se bugueaba); al soltarlo vuelve a pegarse
+        if hum.MoveDirection.Magnitude > 0.1 then AL.pos = nil return end
+        -- objetivo fijo: se mantiene mientras siga vivo y cerca de la mira, aunque salte
+        local parte = objetivoValido(AL, AL.cur, cam)
+        if not parte then
+            local obj = elegirObjetivo(AL.fov, true)
+            if not obj then AL.cur, AL.pos = nil, nil return end
+            AL.cur, AL.pos = obj.plr, nil
+            parte = obj.parte
+        end
+        -- punto de apunte suavizado: los saltos y animaciones del enemigo ya no hacen temblar la camara
+        local punto = parte.Position
+        AL.pos = AL.pos and AL.pos:Lerp(punto, 0.45) or punto
+        local origen = cam.CFrame.Position
+        local dir = AL.pos - origen
+        if dir.Magnitude < 3 then return end
+        local u = dir.Unit
+        local horiz = Vector3.new(u.X, 0, u.Z)
+        if horiz.Magnitude < 0.08 then return end   -- casi justo arriba o abajo: no se voltea la camara
+        -- limite de inclinacion para que no se de vuelta ni se bugue con saltos altos
+        local y = math.clamp(u.Y, -0.9, 0.9)
+        local d = horiz.Unit * math.sqrt(1 - y * y) + Vector3.new(0, y, 0)
+        local objetivo = CFrame.lookAt(origen, origen + d)
+        -- misma fuerza a cualquier FPS
+        local f = 1 - (1 - math.clamp(AL.suave, 0.05, 1)) ^ (math.clamp((dt or 1 / 60) * 60, 0.25, 4))
+        cam.CFrame = cam.CFrame:Lerp(objetivo, math.clamp(f, 0, 1))
+    end
+    pcall(function() if genv.UZ_alConn then genv.UZ_alConn:Disconnect() end end)
+    genv.UZ_alConn = UserInputService.InputChanged:Connect(function(input, procesado)
+        if procesado then return end
+        local t = input.UserInputType
+        if t == Enum.UserInputType.Touch or (t == Enum.UserInputType.MouseMovement and input.Delta.Magnitude > 3) then
+            AS.al.pausa = os.clock() + 0.6
+        end
+    end)
+    pcall(function() RunService:UnbindFromRenderStep("UZAimlockBimo") end)
+    RunService:BindToRenderStep("UZAimlockBimo", Enum.RenderPriority.Camera.Value + 1, pasoAimlock)
+end
+
+-- ESP (en una carpeta protegida, nada dentro de los personajes)
+local ESP = { on = false, nombre = true, vida = false, dist = true, aliados = false, caja = true }
+local espGui = Instance.new("ScreenGui")
+espGui.Name = "ZeronildevBimoESP"
+espGui.ResetOnSpawn = false
+pcall(function() espGui.Parent = (gethui and gethui()) or CoreGui end)
+if not espGui.Parent then espGui.Parent = lp:WaitForChild("PlayerGui") end
+local espFolder = Instance.new("Folder")
+espFolder.Name = "f"
+espFolder.Parent = espGui
+local espObjs = {}
+local ROJO, VERDE = Color3.fromRGB(150, 60, 220), Color3.fromRGB(20, 110, 50) -- enemigo morado, companero verde oscuro
+local espGui2 = Instance.new("ScreenGui")
+espGui2.Name = tostring(math.random(100000, 999999))
+espGui2.ResetOnSpawn = false
+espGui2.IgnoreGuiInset = true
+espGui2.DisplayOrder = 50
+espGui2.Parent = lp:WaitForChild("PlayerGui")
+local pool = {}
+local DRAW = false
+for i = 1, 16 do
+    local o = {}
+    if DRAW then
+        local okd, sq, tt = pcall(function() return Drawing.new("Square"), Drawing.new("Text") end)
+        if okd and sq and tt then
+            sq.Filled, sq.Thickness, sq.Visible = false, 1.5, false
+            tt.Center, tt.Outline, tt.Size, tt.Visible = true, true, 14, false
+            o.sq, o.dt = sq, tt
+        end
+    end
+    if not o.sq then
+        local f = Instance.new("Frame")
+        f.BackgroundTransparency = 1
+        f.BorderSizePixel = 0
+        f.Visible = false
+        f.Parent = espGui2
+        local st = Instance.new("UIStroke")
+        st.Thickness = 1
+        st.Enabled = false
+        st.Parent = f
+        o.esq = {}
+        for i = 1, 8 do
+            local b = Instance.new("Frame")
+            b.BorderSizePixel = 0
+            b.Visible = false
+            b.Parent = f
+            o.esq[i] = b
+        end
+        local tx = Instance.new("TextLabel")
+        tx.BackgroundTransparency = 1
+        tx.AnchorPoint = Vector2.new(0.5, 1)
+        tx.Position = UDim2.new(0.5, 0, 0, -2)
+        tx.Size = UDim2.fromOffset(200, 16)
+        tx.Font = Enum.Font.GothamMedium
+        tx.TextSize = 13
+        tx.RichText = true
+        tx.TextStrokeTransparency = 0.5
+        tx.Parent = f
+        o.f, o.st, o.tx = f, st, tx
+    end
+    pool[i] = o
+end
+local function espOcultar(o)
+    if o.sq then o.sq.Visible = false o.dt.Visible = false else o.f.Visible = false end
+end
+local function espMostrar(o, x, y, w, h, col, txt, caja)
+    if o.sq then
+        o.sq.Position, o.sq.Size, o.sq.Color, o.sq.Visible = Vector2.new(x, y), Vector2.new(w, h), col, caja
+        o.dt.Text, o.dt.Color, o.dt.Position, o.dt.Visible = txt, col, Vector2.new(x + w / 2, y - 18), true
+    else
+        pcall(function()
+            o.f.Position = UDim2.fromOffset(x, y)
+            o.f.Size = UDim2.fromOffset(w, h)
+            local cerca = h >= 90
+            -- de cerca: cuatro esquinas finas; de lejos: un contorno completo muy fino
+            o.st.Color, o.st.Enabled = col, (caja and not cerca)
+            local L = math.clamp(h * 0.22, 6, 22)
+            local E = 2
+            local rects = {
+                { 0, 0, L, E }, { 0, 0, E, L }, { w - L, 0, L, E }, { w - E, 0, E, L },
+                { 0, h - E, L, E }, { 0, h - L, E, L }, { w - L, h - E, L, E }, { w - E, h - L, E, L },
+            }
+            for i, b in ipairs(o.esq) do
+                local r = rects[i]
+                b.Position = UDim2.fromOffset(r[1], r[2])
+                b.Size = UDim2.fromOffset(r[3], r[4])
+                b.BackgroundColor3 = col
+                b.Visible = caja and cerca
+            end
+            o.tx.Text, o.tx.TextColor3 = txt, col
+            o.f.Visible = true
+        end)
+    end
+end
+local function limpiarESP(p)
+    local o = espObjs[p]
+    if o then espOcultar(o) o.usado = false espObjs[p] = nil end
+end
+local function crearESP(p, ch)
+    for _, o in ipairs(pool) do
+        if not o.usado then
+            o.usado = true
+            o.ch = ch
+            espObjs[p] = o
+            return
+        end
+    end
+end
+local espErr = false
+local function espPaso()
+    if not ESP.on then
+        for p in pairs(espObjs) do limpiarESP(p) end
+        return
+    end
+    local cam = workspace.CurrentCamera
+    if not cam then return end
+    local mych = lp.Character
+    local myroot = mych and mych:FindFirstChild("HumanoidRootPart")
+    local vistos = {}
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= lp then
+            local ch = p.Character
+            local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+            local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+            local enemigo = esEnemigo(p)
+            local aliado = (not enemigo) and equipoDe(p) ~= nil and equipoDe(p) == miEquipo() and p:GetAttribute("IsDead") ~= true
+            if hum and hrp and hum.Health > 0 and (enemigo or (aliado and ESP.aliados)) then
+                vistos[p] = true
+                local o = espObjs[p]
+                if o and o.ch ~= ch then limpiarESP(p) o = nil end
+                if not o then crearESP(p, ch) o = espObjs[p] end
+                if not o then continue end
+                local top, v1 = cam:WorldToViewportPoint(hrp.Position + Vector3.new(0, 3, 0))
+                local bot, v2 = cam:WorldToViewportPoint(hrp.Position - Vector3.new(0, 3, 0))
+                if v1 and v2 and top.Z > 0 then
+                    local h = math.max(math.abs(bot.Y - top.Y), 8)
+                    local w = h * 0.55
+                    local txt = ESP.nombre and p.DisplayName or ""
+                    if ESP.dist and myroot then
+                        local d = math.floor((hrp.Position - myroot.Position).Magnitude)
+                        txt = txt .. (txt ~= "" and " " or "") .. "<font size=\"10\" color=\"rgb(190,190,190)\">" .. d .. "m</font>"
+                    end
+                    espMostrar(o, top.X - w / 2, top.Y, w, h, enemigo and ROJO or VERDE, txt, ESP.caja)
+                else
+                    espOcultar(o)
+                end
+            end
+        end
+    end
+    for p in pairs(espObjs) do if not vistos[p] then limpiarESP(p) end end
+end
+local espConn = RunService.RenderStepped:Connect(function()
+    local ok, e = xpcall(espPaso, debug.traceback)
+    if not ok and not espErr then espErr = true warn("[Zeronildev Espiar] " .. tostring(e)) end
+end)
+
+-- PESTAÑAS
+local TabInicio = Window:Tab({ Title = "Inicio", Icon = "solar:home-2-bold" })
+local function parrafo(tab, cfg)
+    local ok = pcall(function() tab:Paragraph(cfg) end)
+    if not ok then
+        cfg.Image, cfg.Thumbnail, cfg.Buttons = nil, nil, nil
+        pcall(function() tab:Paragraph(cfg) end)
+    end
+end
+parrafo(TabInicio, { Title = "Bienvenido a Zeronildev Hub", Desc = "Elige una categoría y encuentra cada ajuste." })
+local ejecutor = "Desconocido"
+pcall(function()
+    local f = (type(identifyexecutor) == "function" and identifyexecutor) or (type(getexecutorname) == "function" and getexecutorname)
+    if f then ejecutor = tostring((f())) end
+end)
+parrafo(TabInicio, {
+    Title = lp.DisplayName,
+    Desc = "@" .. lp.Name .. "\nEjecutor: " .. ejecutor .. "\nCuenta: " .. tostring(lp.AccountAge) .. " días\nVersión: " .. VERSION,
+    Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(lp.UserId) .. "&w=150&h=150", ImageSize = 56,
+})
+TabInicio:Section({ Title = "Novedades de Zeronildev Hub" })
+parrafo(TabInicio, { Title = "Duelos Bimo " .. VERSION, Desc = "Silent Aim, Auto Shoot, Triggerbot, Macro, Aimlock y ESP. Detecta tu equipo y solo marca al contrario." })
+TabInicio:Section({ Title = "Información del Servidor" })
+local nombreJuego = "Cargando..."
+pcall(function() nombreJuego = MarketplaceService:GetProductInfo(game.PlaceId).Name end)
+parrafo(TabInicio, {
+    Title = "Juego Actual",
+    Desc = tostring(nombreJuego) .. "\nPlace ID: " .. tostring(game.PlaceId),
+    Image = "rbxthumb://type=GameIcon&id=" .. tostring(game.GameId) .. "&w=150&h=150", ImageSize = 56,
+})
+parrafo(TabInicio, { Title = "Jugadores", Desc = #Players:GetPlayers() .. " en este servidor" })
+TabInicio:Section({ Title = "Optimización" })
+local fpsGui, fpsConn
+TabInicio:Toggle({
+    Title = "Mostrar FPS y Ping",
+    Value = false,
+    Callback = function(on)
+        if fpsConn then fpsConn:Disconnect() fpsConn = nil end
+        if fpsGui then fpsGui:Destroy() fpsGui = nil end
+        if not on then return end
+        fpsGui = Instance.new("ScreenGui")
+        fpsGui.Name = "ZeronildevFPS"
+        fpsGui.ResetOnSpawn = false
+        pcall(function() fpsGui.Parent = (gethui and gethui()) or CoreGui end)
+        if not fpsGui.Parent then fpsGui.Parent = lp:WaitForChild("PlayerGui") end
+        local l = Instance.new("TextLabel")
+        l.Size = UDim2.fromOffset(150, 22)
+        l.Position = UDim2.new(1, -160, 0, 6)
+        l.BackgroundColor3 = Color3.fromRGB(12, 13, 20)
+        l.BackgroundTransparency = 0.25
+        l.TextColor3 = Color3.new(1, 1, 1)
+        l.Font = Enum.Font.GothamMedium
+        l.TextSize = 13
+        l.Parent = fpsGui
+        Instance.new("UICorner", l).CornerRadius = UDim.new(0, 6)
+        local n, t0 = 0, os.clock()
+        fpsConn = RunService.RenderStepped:Connect(function()
+            n = n + 1
+            if os.clock() - t0 >= 0.5 then
+                local ping = 0
+                pcall(function() ping = math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue()) end)
+                l.Text = string.format("FPS %d  |  Ping %d ms", math.floor(n / (os.clock() - t0)), ping)
+                n, t0 = 0, os.clock()
+            end
+        end)
+    end,
+})
+;(function()
+    local boostOn, boostConn, boostLoop = false, nil, 0
+    local guardado = {}      -- [instancia] = {prop = valor}
+    local cielos = {}        -- Sky/Atmosphere/Clouds sacados
+    local lejos = {}         -- [Player] = true si está oculto
+    local lightSave, calidad
+    local function guardar(inst, prop, nuevo)
+        local ok, v = pcall(function() return inst[prop] end)
+        if not ok or v == nuevo then return end
+        guardado[inst] = guardado[inst] or {}
+        if guardado[inst][prop] == nil then guardado[inst][prop] = v end
+        pcall(function() inst[prop] = nuevo end)
+    end
+    local function esPersonaje(inst)
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p.Character and inst:IsDescendantOf(p.Character) then return true end
+        end
+        return false
+    end
+    local EFECTOS = { ParticleEmitter = true, Trail = true, Beam = true, Smoke = true, Fire = true, Sparkles = true, Explosion = true, PointLight = true, SpotLight = true, SurfaceLight = true }
+    local POST = { BloomEffect = true, BlurEffect = true, ColorCorrectionEffect = true, DepthOfFieldEffect = true, SunRaysEffect = true }
+    local function limpiar(inst)
+        if EFECTOS[inst.ClassName] or POST[inst.ClassName] then
+            guardar(inst, "Enabled", false)
+        elseif inst:IsA("BasePart") then
+            guardar(inst, "CastShadow", false)
+            if inst.Material ~= Enum.Material.SmoothPlastic and not inst:IsA("Terrain") and not esPersonaje(inst) then
+                guardar(inst, "Material", Enum.Material.SmoothPlastic)
+            end
+        end
+    end
+    local function quitarCielo()
+        for _, o in ipairs(Lighting:GetChildren()) do
+            if o:IsA("Sky") or o:IsA("Atmosphere") or o:IsA("Clouds") then
+                cielos[#cielos + 1] = { o, o.Parent }
+                pcall(function() o.Parent = nil end)
+            elseif POST[o.ClassName] then
+                guardar(o, "Enabled", false)
+            end
+        end
+        local t = workspace:FindFirstChildOfClass("Terrain")
+        if t then
+            for _, o in ipairs(t:GetChildren()) do
+                if o:IsA("Clouds") then guardar(o, "Enabled", false) end
+            end
+            guardar(t, "Decoration", false)
+            guardar(t, "WaterWaveSize", 0)
+            guardar(t, "WaterReflectance", 0)
+            guardar(t, "WaterTransparency", 1)
+        end
+    end
+    local function ocultarJugador(p, ocultar)
+        local c = p.Character
+        if not c then return end
+        for _, d in ipairs(c:GetDescendants()) do
+            if d:IsA("BasePart") or d:IsA("Decal") then
+                if ocultar then guardar(d, "Transparency", 1) elseif guardado[d] and guardado[d].Transparency ~= nil then
+                    pcall(function() d.Transparency = guardado[d].Transparency end)
+                    guardado[d].Transparency = nil
+                end
+            elseif d:IsA("ParticleEmitter") or d:IsA("Trail") or d:IsA("Beam") then
+                if ocultar then guardar(d, "Enabled", false) elseif guardado[d] and guardado[d].Enabled ~= nil then
+                    pcall(function() d.Enabled = guardado[d].Enabled end)
+                    guardado[d].Enabled = nil
+                end
+            end
+        end
+        local h = c:FindFirstChildOfClass("Humanoid")
+        if h then pcall(function() h.DisplayDistanceType = ocultar and Enum.HumanoidDisplayDistanceType.None or Enum.HumanoidDisplayDistanceType.Viewer end) end
+    end
+    local function revisarJugadores()
+        local mc = lp.Character
+        local mr = mc and mc:FindFirstChild("HumanoidRootPart")
+        if not mr then return end
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= lp then
+                local r = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+                if r then
+                    local rival = false
+                    pcall(function() rival = (equipoDe(p) ~= nil) end)
+                    local lejano = (not rival) and (r.Position - mr.Position).Magnitude > 1000
+                    if lejano and not lejos[p] then lejos[p] = true ocultarJugador(p, true)
+                    elseif not lejano and lejos[p] then lejos[p] = nil ocultarJugador(p, false) end
+                end
+            end
+        end
+    end
+    local function boostStart()
+        if boostOn then return end
+        boostOn = true
+        boostLoop += 1
+        local mi = boostLoop
+        pcall(function()
+            lightSave = { GlobalShadows = Lighting.GlobalShadows, FogEnd = Lighting.FogEnd, Brightness = Lighting.Brightness }
+            Lighting.GlobalShadows = false
+            Lighting.FogEnd = 9e9
+        end)
+        pcall(function() calidad = settings().Rendering.QualityLevel settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
+        quitarCielo()
+        task.spawn(function()
+            local n = 0
+            for _, d in ipairs(workspace:GetDescendants()) do
+                if not boostOn or mi ~= boostLoop then return end
+                limpiar(d)
+                n += 1
+                if n % 400 == 0 then task.wait() end
+            end
+        end)
+        boostConn = workspace.DescendantAdded:Connect(function(d) if boostOn then task.defer(limpiar, d) end end)
+        task.spawn(function()
+            while boostOn and mi == boostLoop do
+                pcall(revisarJugadores)
+                for _, o in ipairs(Lighting:GetChildren()) do
+                    if o:IsA("Sky") or o:IsA("Atmosphere") or o:IsA("Clouds") then
+                        cielos[#cielos + 1] = { o, o.Parent }
+                        pcall(function() o.Parent = nil end)
+                    elseif POST[o.ClassName] then guardar(o, "Enabled", false) end
+                end
+                task.wait(1)
+            end
+        end)
+    end
+    local function boostStop()
+        if not boostOn then return end
+        boostOn = false
+        boostLoop += 1
+        if boostConn then boostConn:Disconnect() boostConn = nil end
+        for p in pairs(lejos) do lejos[p] = nil pcall(ocultarJugador, p, false) end
+        for inst, props in pairs(guardado) do
+            if inst.Parent then
+                for k, v in pairs(props) do pcall(function() inst[k] = v end) end
+            end
+        end
+        table.clear(guardado)
+        for _, par in ipairs(cielos) do pcall(function() par[1].Parent = par[2] end) end
+        table.clear(cielos)
+        if lightSave then pcall(function() for k, v in pairs(lightSave) do Lighting[k] = v end end) end
+        if calidad then pcall(function() settings().Rendering.QualityLevel = calidad end) end
+    end
+    TabInicio:Toggle({
+        Title = "FPS Boost",
+        Desc = "Quita cielo, efectos y sombras, baja los gráficos y oculta jugadores a más de 1000 studs (menos los de tu partida).",
+        Value = false,
+        Callback = function(on) if on then boostStart() else boostStop() end end
+    })
+    genv.UZ_boostStop = boostStop
+end)()
+
+-- CONFIGURACION GUARDADA (se recuerda al volver a ejecutar)
+local HttpS = game:GetService("HttpService")
+local CFG_ARCH = "ZeronildevHub_duelos_bimo.json"
+local CFG = {}
+pcall(function()
+    if isfile and readfile and isfile(CFG_ARCH) then
+        local t = HttpS:JSONDecode(readfile(CFG_ARCH))
+        if type(t) == "table" then CFG = t end
+    end
+end)
+local function guardarCfg()
+    pcall(function() if writefile then writefile(CFG_ARCH, HttpS:JSONEncode(CFG)) end end)
+end
+local function cv(k, def)
+    if CFG[k] == nil then return def end
+    return CFG[k]
+end
+local function set(k, v) CFG[k] = v guardarCfg() end
+
+local TabAim = Window:Tab({ Title = "Aimbot", Icon = "solar:target-bold" })
+TabAim:Section({ Title = "Silent Aim" })
+AS.silent = cv("silent", false)
+local tgSilent = TabAim:Toggle({ Title = "Silent Aim", Desc = "Tus disparos le pegan al enemigo mas cercano a tu mira.", Value = AS.silent, Callback = function(v)
+    AS.silent = v set("silent", v)
+    if v then pcall(instalarHook) end
+end })
+TabAim:Section({ Title = "Auto Shoot" })
+AS.on = cv("autoshoot", false)
+local tgAuto = TabAim:Toggle({ Title = "Auto Shoot", Desc = "Dispara solo cuando hay un enemigo a la vista, este o no en tu pantalla.", Value = AS.on, Callback = function(v)
+    AS.on = v set("autoshoot", v)
+    if v then pcall(instalarHook) end
+end })
+AS.delay = cv("delay", 2.6)
+TabAim:Slider({ Title = "Delay entre disparos (el arma tiene 2.5 s)", Value = { Min = 2.5, Max = 6, Default = AS.delay }, Step = 0.1, Callback = function(v) AS.delay = v set("delay", v) end })
+AS.equipar = cv("equipar", true)
+TabAim:Toggle({ Title = "Equipar arma automaticamente", Value = AS.equipar, Callback = function(v) AS.equipar = v set("equipar", v) end })
+-- MACRO: un toque rapido saca el arma, dispara y la guarda (Legit = tu punteria; Potente = prende el Silent Aim mientras esta activa)
+TabAim:Section({ Title = "Macro" })
+do
+    local M = { on = cv("macro", false), modo = cv("macroModo", "Legit"), ultimo = 0, forzoSilent = false }
+    if M.modo ~= "Legit" and M.modo ~= "Potente" then M.modo = "Legit" end
+    genv.UZ_MACRO = M
+    local conns = {}
+    local function hayEnemigoVivo()
+        for _, p in ipairs(Players:GetPlayers()) do
+            if esEnemigo(p) then return true end
+        end
+        return false
+    end
+    local function ejecutar()
+        if not M.on then return end
+        if os.clock() - M.ultimo < 0.3 then return end
+        local ch = lp.Character
+        local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+        if not (hum and hum.Health > 0) or lp:GetAttribute("IsDead") == true then return end
+        if ch:FindFirstChildOfClass("Tool") then return end -- ya tienes algo en la mano: juegas normal
+        local arma, equipada = miArma()
+        if not arma or equipada or not hayEnemigoVivo() then return end
+        M.ultimo = os.clock()
+        task.spawn(function()
+            pcall(function() hum:EquipTool(arma) end)
+            task.wait(0.04)
+            pcall(function() arma:Activate() end)
+            task.wait(0.1)
+            local bag = lp:FindFirstChildOfClass("Backpack")
+            if bag and arma.Parent == ch then pcall(function() arma.Parent = bag end) end
+        end)
+    end
+    local inicio, t0 = Vector2.zero, 0
+    conns[#conns + 1] = UserInputService.InputBegan:Connect(function(input, gp)
+        if gp or not M.on then return end
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            ejecutar()
+        elseif input.UserInputType == Enum.UserInputType.Touch then
+            inicio = Vector2.new(input.Position.X, input.Position.Y)
+            t0 = os.clock()
+        end
+    end)
+    conns[#conns + 1] = UserInputService.InputEnded:Connect(function(input, gp)
+        if gp or not M.on then return end
+        if input.UserInputType ~= Enum.UserInputType.Touch then return end
+        local fin = Vector2.new(input.Position.X, input.Position.Y)
+        if (fin - inicio).Magnitude < 20 and os.clock() - t0 < 0.25 then ejecutar() end
+    end)
+    local function aplicarModo()
+        if M.on and M.modo == "Potente" then
+            if not AS.silent then
+                M.forzoSilent = true
+                AS.silent = true
+                pcall(instalarHook)
+            end
+        elseif M.forzoSilent then
+            M.forzoSilent = false
+            AS.silent = (tgSilent and tgSilent.Value == true) or false
+        end
+    end
+    TabAim:Toggle({ Title = "Macro", Value = M.on, Callback = function(v) M.on = v set("macro", v) aplicarModo() end })
+    TabAim:Dropdown({ Title = "Modo de la macro", Values = { "Legit", "Potente" }, Value = M.modo, Callback = function(v)
+        if type(v) == "table" then v = v[1] end
+        if v == "Legit" or v == "Potente" then M.modo = v set("macroModo", v) aplicarModo() end
+    end })
+    pcall(aplicarModo)
+    local apagarAntes = genv.UZ_apagarBimo
+    genv.UZ_macroApagar = function()
+        M.on, M.forzoSilent = false, false
+        for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
+        genv.UZ_MACRO = nil
+    end
+end
+TabAim:Section({ Title = "Ajustes" })
+AS.parte = cv("parte", "Torso")
+TabAim:Dropdown({ Title = "Parte", Values = { "Torso", "Cabeza" }, Value = AS.parte, Callback = function(v)
+    if type(v) == "table" then v = v.Title or v.Name or v[1] end
+    AS.parte = v == "Cabeza" and "Cabeza" or "Torso"
+    set("parte", AS.parte)
+end })
+AS.fov = cv("fov", 300)
+TabAim:Slider({ Title = "FOV (pixeles)", Value = { Min = 50, Max = 900, Default = AS.fov }, Callback = function(v) AS.fov = v set("fov", v) end })
+AS.sinLimite = cv("sinLimite", true)
+TabAim:Toggle({ Title = "Sin limite de distancia", Desc = "Apunta y dispara a cualquier distancia.", Value = AS.sinLimite, Callback = function(v) AS.sinLimite = v set("sinLimite", v) end })
+AS.dist = cv("dist", 400)
+TabAim:Slider({ Title = "Distancia maxima (si no es ilimitada)", Value = { Min = 50, Max = 3000, Default = AS.dist }, Callback = function(v) AS.dist = v set("dist", v) end })
+AS.pared = cv("pared", true)
+TabAim:Toggle({ Title = "No apuntar a traves de paredes", Value = AS.pared, Callback = function(v) AS.pared = v set("pared", v) end })
+TabAim:Section({ Title = "Triggerbot" })
+TB.on = cv("triggerbot", false)
+local tgTrig = TabAim:Toggle({ Title = "Triggerbot", Desc = "Dispara solo cuando la mira (centro / shiftlock) esta sobre el enemigo.", Value = TB.on, Callback = function(v) TB.on = v set("triggerbot", v) end })
+SL.auto = cv("shiftlock", true)
+TabAim:Toggle({ Title = "Activar shiftlock solo al disparar", Desc = "Pone el shiftlock del juego cuando va a disparar.", Value = SL.auto, Callback = function(v) SL.auto = v set("shiftlock", v) end })
+-- AIMLOCK CELULAR: circulo (FOV) alrededor de la mira, en el centro. Cuando un enemigo entra, la camara se pega a su cuerpo
+-- (funciona con el joystick). Se despega al matarlo o si mueves la pantalla con el dedo.
+AS.alm = { on = false, fov = 200, suave = 0.5, mostrar = true }
+do
+    local M = AS.alm
+    local function murio(plr)
+        local hum = plr and plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
+        return not (plr and plr.Parent and hum and hum.Health > 0)
+    end
+    local function valido(plr, cam)
+        if not (plr and plr.Parent and esEnemigo(plr)) then return nil end
+        local ch = plr.Character
+        local parte = ch and partePara(ch)
+        if not parte then return nil end
+        local v, vis = cam:WorldToViewportPoint(parte.Position)
+        if not vis then return nil end
+        -- el enemigo ya fijado se suelta mas tarde (1.3x el FOV) para que un salto no te cambie de objetivo
+        if (Vector2.new(v.X, v.Y) - cam.ViewportSize / 2).Magnitude > M.fov * 1.3 then return nil end
+        return parte
+    end
+    -- circulo del FOV en el centro de la pantalla
+    pcall(function() if genv.UZ_almGui then genv.UZ_almGui:Destroy() end end)
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "ZeronildevAimlockMovil"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+    gui.DisplayOrder = 900
+    local circ = Instance.new("Frame")
+    circ.AnchorPoint = Vector2.new(0.5, 0.5)
+    circ.Position = UDim2.fromScale(0.5, 0.5)
+    circ.BackgroundTransparency = 1
+    circ.BorderSizePixel = 0
+    circ.Visible = false
+    circ.Parent = gui
+    local cc = Instance.new("UICorner") cc.CornerRadius = UDim.new(1, 0) cc.Parent = circ
+    local st = Instance.new("UIStroke") st.Thickness = 1.5 st.Transparency = 0.45 st.Color = Color3.fromRGB(235, 235, 235) st.Parent = circ
+    if not pcall(function() gui.Parent = (gethui and gethui()) or CoreGui end) then pcall(function() gui.Parent = lp:WaitForChild("PlayerGui") end) end
+    genv.UZ_almGui = gui
+
+    local function paso(dt)
+        if not M.on then
+            M.cur, M.pos = nil, nil
+            circ.Visible = false
+            return
+        end
+        local cam = workspace.CurrentCamera
+        local ch = lp.Character
+        local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+        local _, equipada = miArma()
+        local activo = (cam and hum and hum.Health > 0 and lp:GetAttribute("IsDead") ~= true and equipada) and true or false
+        circ.Visible = M.mostrar and activo
+        circ.Size = UDim2.fromOffset(M.fov * 2, M.fov * 2)
+        st.Color = M.cur and Color3.fromRGB(255, 205, 90) or Color3.fromRGB(235, 235, 235)
+        if not activo then M.cur, M.pos = nil, nil return end
+        -- al matar al objetivo se despega y espera un momento antes de fijar a otro
+        if M.cur and murio(M.cur) then
+            M.cur, M.pos = nil, nil
+            M.pausa = os.clock() + 0.5
+            return
+        end
+        -- mientras mueves la pantalla con el dedo se despega y te deja mirar a otro lado
+        if os.clock() < (M.pausa or 0) then M.cur, M.pos = nil, nil return end
+        local parte = valido(M.cur, cam)
+        if not parte then
+            local obj = elegirObjetivo(M.fov, true)
+            if not obj then M.cur, M.pos = nil, nil return end
+            M.cur, M.pos = obj.plr, nil
+            parte = obj.parte
+        end
+        -- punto de apunte suavizado
+        M.pos = M.pos and M.pos:Lerp(parte.Position, 0.45) or parte.Position
+        local origen = cam.CFrame.Position
+        local dir = M.pos - origen
+        if dir.Magnitude < 3 then return end
+        local u = dir.Unit
+        local horiz = Vector3.new(u.X, 0, u.Z)
+        if horiz.Magnitude < 0.08 then return end
+        local y = math.clamp(u.Y, -0.9, 0.9)
+        local d = horiz.Unit * math.sqrt(1 - y * y) + Vector3.new(0, y, 0)
+        local objetivo = CFrame.lookAt(origen, origen + d)
+        local f = 1 - (1 - math.clamp(M.suave, 0.05, 1)) ^ (math.clamp((dt or 1 / 60) * 60, 0.25, 4))
+        cam.CFrame = cam.CFrame:Lerp(objetivo, math.clamp(f, 0, 1))
+    end
+    -- el dedo que arrastra la camara no lo procesa la interfaz del juego (el joystick si), asi se distingue
+    pcall(function() if genv.UZ_almConn then genv.UZ_almConn:Disconnect() end end)
+    genv.UZ_almConn = UserInputService.InputChanged:Connect(function(input, procesado)
+        if procesado or not M.on then return end
+        if input.UserInputType == Enum.UserInputType.Touch and input.Delta.Magnitude > 1.5 then
+            M.pausa = os.clock() + 0.5
+        end
+    end)
+    pcall(function() RunService:UnbindFromRenderStep("UZAimlockMovil") end)
+    RunService:BindToRenderStep("UZAimlockMovil", Enum.RenderPriority.Camera.Value + 1, paso)
+end
+TabAim:Section({ Title = "Aimlock" })
+AS.al.on = cv("aimlock", false)
+TabAim:Toggle({ Title = "Aimlock (Solo Pc)", Desc = "Pega la camara al enemigo mas cercano a tu mira. Solo funciona con el shiftlock puesto y el arma en la mano.", Value = AS.al.on, Callback = function(v) AS.al.on = v set("aimlock", v) end })
+AS.al.suave = cv("aimlockSuave", 0.35)
+TabAim:Slider({ Title = "Fuerza del aimlock (1 = pegado)", Value = { Min = 0.05, Max = 1, Default = AS.al.suave }, Step = 0.05, Callback = function(v) AS.al.suave = v set("aimlockSuave", v) end })
+AS.al.fov = cv("aimlockFov", 250)
+TabAim:Slider({ Title = "FOV del aimlock (pixeles)", Value = { Min = 50, Max = 900, Default = AS.al.fov }, Callback = function(v) AS.al.fov = v set("aimlockFov", v) end })
+TabAim:Section({ Title = "Aimlock (Celular)" })
+AS.alm.on = cv("aimlockMovil", false)
+TabAim:Toggle({ Title = "Aimlock (Celular)", Desc = "Circulo en tu mira: el enemigo que entra queda pegado, aunque te muevas. Se despega al matarlo o al mover la pantalla.", Value = AS.alm.on, Callback = function(v) AS.alm.on = v set("aimlockMovil", v) end })
+AS.alm.fov = cv("aimlockMovilFov", 200)
+TabAim:Slider({ Title = "FOV del aimlock celular", Value = { Min = 60, Max = 500, Default = AS.alm.fov }, Callback = function(v) AS.alm.fov = v set("aimlockMovilFov", v) end })
+AS.alm.suave = cv("aimlockMovilSuave", 0.5)
+TabAim:Slider({ Title = "Fuerza celular (1 = pegado)", Value = { Min = 0.05, Max = 1, Default = AS.alm.suave }, Step = 0.05, Callback = function(v) AS.alm.suave = v set("aimlockMovilSuave", v) end })
+AS.alm.mostrar = cv("aimlockMovilCirculo", true)
+TabAim:Toggle({ Title = "Mostrar circulo del FOV", Value = AS.alm.mostrar, Callback = function(v) AS.alm.mostrar = v set("aimlockMovilCirculo", v) end })
+if AS.silent or AS.on then pcall(instalarHook) end
+
+local TabVis = Window:Tab({ Title = "Visual", Icon = "solar:eye-bold" })
+TabVis:Section({ Title = "Espiar" })
+ESP.on = cv("espiar", false)
+local tgEsp = TabVis:Toggle({ Title = "Espiar", Desc = "Marca a los enemigos a traves de las paredes.", Value = ESP.on, Callback = function(v) ESP.on = v set("espiar", v) end })
+ESP.caja = cv("caja", true)
+TabVis:Toggle({ Title = "Caja", Value = ESP.caja, Callback = function(v) ESP.caja = v set("caja", v) end })
+ESP.nombre = cv("nombre", true)
+TabVis:Toggle({ Title = "Nombre", Value = ESP.nombre, Callback = function(v) ESP.nombre = v set("nombre", v) end })
+ESP.dist = cv("distancia", true)
+TabVis:Toggle({ Title = "Distancia", Value = ESP.dist, Callback = function(v) ESP.dist = v set("distancia", v) end })
+ESP.aliados = false
+
+-- TECLAS (PC): cada jugador elige su tecla para abrir la UI y para activar cada opcion
+local TabKeys = Window:Tab({ Title = "Teclas", Icon = "keyboard" })
+do
+    parrafo(TabKeys, { Title = "Teclas para PC", Desc = "Toca una opcion y luego presiona la tecla que quieras. Backspace borra la tecla, Escape cancela. Se guardan solas." })
+    TabKeys:Section({ Title = "Interfaz" })
+    local acciones = {}   -- nombre de tecla -> funcion
+    local function aviso(txt) pcall(function() WindUI:Notify({ Title = "Zeronildev Hub", Content = txt, Duration = 2 }) end) end
+    local function conmutar(obj, actual, nombre)
+        local nuevo = not actual
+        local ok = pcall(function() obj:Set(nuevo) end)
+        if not ok then return end
+        aviso(nombre .. ": " .. (nuevo and "activado" or "desactivado"))
+    end
+    local lista = {
+        { id = "ui", titulo = "Abrir / cerrar la UI", fn = function() pcall(function() Window:Toggle() end) end },
+        { id = "silent", titulo = "Silent Aim", fn = function() conmutar(tgSilent, AS.silent, "Silent Aim") end },
+        { id = "autoshoot", titulo = "Auto Shoot", fn = function() conmutar(tgAuto, AS.on, "Auto Shoot") end },
+        { id = "triggerbot", titulo = "Triggerbot", fn = function() conmutar(tgTrig, TB.on, "Triggerbot") end },
+        { id = "espiar", titulo = "Espiar (ESP)", fn = function() conmutar(tgEsp, ESP.on, "Espiar") end },
+    }
+    local porTecla = {}
+    local function asignar(id, tecla, noGuardar)
+        for k, v in pairs(porTecla) do if v.id == id then porTecla[k] = nil end end
+        if type(tecla) == "string" and tecla ~= "" then
+            for _, a in ipairs(lista) do if a.id == id then porTecla[tecla] = a end end
+        end
+        if not noGuardar then set("tecla_" .. id, tecla or "") end
+    end
+    for i, a in ipairs(lista) do
+        if i == 2 then TabKeys:Section({ Title = "Opciones" }) end
+        local guardada = cv("tecla_" .. a.id, "")
+        if type(guardada) ~= "string" then guardada = "" end
+        asignar(a.id, guardada, true)
+        TabKeys:Keybind({ Title = a.titulo, Value = guardada, Callback = function(k)
+            if typeof(k) == "EnumItem" then k = k.Name end
+            asignar(a.id, k)
+            if a.id == "ui" then pcall(function() Window:SetToggleKey(k ~= "" and Enum.KeyCode[k] or nil) end) end
+        end })
+    end
+    if porTecla and cv("tecla_ui", "") ~= "" then pcall(function() Window:SetToggleKey(Enum.KeyCode[cv("tecla_ui", "")]) end) end
+    local conTeclas = UserInputService.InputBegan:Connect(function(input, gp)
+        if gp or input.UserInputType ~= Enum.UserInputType.Keyboard then return end
+        local a = porTecla[input.KeyCode.Name]
+        -- la tecla de la UI ya la maneja la ventana; aqui solo las opciones
+        if a and a.id ~= "ui" then pcall(a.fn) end
+    end)
+    genv.UZ_teclasConn = conTeclas
+end
+
+-- EMOTES: Inicio -> Loop (y LoopMove al caminar), selector en la UI y orbe flotante con E
+local EM = { items = {}, actual = nil, cambio = {} }
+do
+    local RSt = game:GetService("ReplicatedStorage")
+    local okI, IDS = pcall(function() return require(RSt.Modules.Emotes.EmoteAnimationIds) end)
+    local okC, CLIPS = pcall(function() return require(RSt.Modules.Emotes.EmoteClips) end)
+    local okK, CAT = pcall(function() return require(RSt.Modules.Economy.CosmeticsCatalog) end)
+    IDS = okI and type(IDS) == "table" and IDS or {}
+    CLIPS = okC and type(CLIPS) == "table" and CLIPS or {}
+    local function bonito(s)
+        return (s:gsub("_", " "):gsub("(%a)([%w]*)", function(a, b) return a:upper() .. b end))
+    end
+    local grupos = {}
+    for n, id in pairs(IDS) do
+        local base, rol, parte = tostring(n):match("^(.-)_([AB])_(%a+)$")
+        if base and tonumber(id) then
+            grupos[base] = grupos[base] or {}
+            grupos[base][rol] = grupos[base][rol] or {}
+            grupos[base][rol][parte] = tonumber(id)
+        end
+    end
+    for base, g in pairs(grupos) do
+        local c = CLIPS[base] or {}
+        local r = g.A or g.B
+        if not c.System and r and (r.Loop or r.Intro) then
+            EM.items[#EM.items + 1] = {
+                nombre = bonito(base) .. (c.Pair ~= nil and " (pareja)" or ""),
+                intro = r.Intro, loop = r.Loop, loopMove = r.LoopMove, move = c.Move or "cancel",
+            }
+        end
+    end
+    if okK and type(CAT) == "table" and type(CAT.ITEMS) == "table" then
+        for _, it in pairs(CAT.ITEMS) do
+            if it.category == "Pose" and tonumber(it.animation) then
+                EM.items[#EM.items + 1] = { nombre = "Pose " .. tostring(it.name), loop = tonumber(it.animation), move = "cancel", pose = true }
+            end
+        end
+    end
+    table.sort(EM.items, function(a, b) return a.nombre < b.nombre end)
+    EM.porNombre = {}
+    EM.nombres = {}
+    for _, it in ipairs(EM.items) do EM.porNombre[it.nombre] = it EM.nombres[#EM.nombres + 1] = it.nombre end
+
+    local conex, tracks, token = {}, {}, 0
+    local function hum() local ch = lp.Character return ch and ch:FindFirstChildOfClass("Humanoid") end
+    local function cargar(id)
+        local h = hum() if not h then return end
+        local an = h:FindFirstChildOfClass("Animator") or Instance.new("Animator", h)
+        local a = Instance.new("Animation") a.AnimationId = "rbxassetid://" .. id
+        local ok, tr = pcall(function() return an:LoadAnimation(a) end)
+        if not ok or not tr then return end
+        tr.Priority = Enum.AnimationPriority.Action4
+        tracks[#tracks + 1] = tr
+        return tr
+    end
+    local function avisar() for _, f in ipairs(EM.cambio) do pcall(f, EM.actual) end end
+    function EM.parar()
+        token = token + 1
+        for _, c in ipairs(conex) do pcall(function() c:Disconnect() end) end
+        conex = {}
+        for _, t in ipairs(tracks) do pcall(function() t:Stop(0.2) t:Destroy() end) end
+        tracks = {}
+        EM.actual = nil
+        avisar()
+    end
+    function EM.reproducir(it)
+        if not it then return end
+        EM.parar()
+        if not hum() then return end
+        EM.actual = it
+        avisar()
+        local mio = token
+        local tIntro = it.intro and cargar(it.intro)
+        local tLoop = it.loop and cargar(it.loop)
+        local tMov = it.loopMove and cargar(it.loopMove)
+        if tLoop then tLoop.Looped = true end
+        if tMov then tMov.Looped = true end
+        local enLoop, moviendo, t0 = false, false, os.clock()
+        local function alLoop()
+            if token ~= mio then return end
+            enLoop = true
+            if tIntro then tIntro:Stop(0.15) end
+            if tLoop then tLoop:Play(0.15) end
+        end
+        if tIntro then
+            tIntro:Play(0.15)
+            task.spawn(function()
+                local t = 0
+                while token == mio and tIntro.Length == 0 and t < 1 do t = t + task.wait() end
+                task.wait(math.max(tIntro.Length - 0.12, 0.05))
+                alLoop()
+            end)
+        else
+            alLoop()
+        end
+        conex[#conex + 1] = RunService.Heartbeat:Connect(function()
+            if token ~= mio then return end
+            local h = hum()
+            if not h or h.Health <= 0 then EM.parar() return end
+            local mueve = h.MoveDirection.Magnitude > 0.1
+            local s = h:GetState()
+            local salta = s == Enum.HumanoidStateType.Jumping or s == Enum.HumanoidStateType.Freefall
+            if os.clock() - t0 > 0.45 then
+                if salta or ((it.move == "cancel" or it.pose) and mueve) then EM.parar() return end
+            end
+            if enLoop and tMov and tLoop then
+                if mueve and not moviendo then moviendo = true tLoop:Stop(0.15) tMov:Play(0.15)
+                elseif not mueve and moviendo then moviendo = false tMov:Stop(0.15) tLoop:Play(0.15) end
+            end
+        end)
+    end
+    EM.charConn = lp.CharacterAdded:Connect(function() EM.parar() end)
+
+    -- ORBE FLOTANTE (E) con el mismo tema de la UI
+    local orbGui
+    function EM.orbOff()
+        if orbGui then pcall(function() orbGui:Destroy() end) orbGui = nil end
+        for i = #EM.cambio, 1, -1 do if EM.cambio[i] == EM.refOrb then table.remove(EM.cambio, i) end end
+        EM.refOrb = nil
+    end
+    function EM.orbOn()
+        EM.orbOff()
+        local parent = (gethui and gethui()) or CoreGui
+        pcall(function() local v = parent:FindFirstChild("ZeronildevEmoteOrb") if v then v:Destroy() end end)
+        local gui = Instance.new("ScreenGui")
+        gui.Name = "ZeronildevEmoteOrb" gui.ResetOnSpawn = false gui.IgnoreGuiInset = true
+        gui.DisplayOrder = 1001 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        if not pcall(function() gui.Parent = parent end) then gui.Parent = lp:WaitForChild("PlayerGui") end
+        orbGui = gui
+        local ORO, ROJO = Color3.fromRGB(230, 179, 106), Color3.fromRGB(192, 57, 47)
+        local TXT, SUB, BTN = Color3.fromRGB(246, 232, 210), Color3.fromRGB(168, 138, 112), Color3.fromRGB(58, 33, 24)
+        local function mk(c, p, par) local o = Instance.new(c) for k, v in pairs(p) do o[k] = v end o.Parent = par return o end
+        local function tw(o, t, g, st) TweenService:Create(o, TweenInfo.new(t, st or Enum.EasingStyle.Quint, Enum.EasingDirection.Out), g):Play() end
+        local function circ(par, sz, col, z)
+            local f = mk("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(sz, sz), BackgroundColor3 = col, BorderSizePixel = 0, ZIndex = z }, par)
+            mk("UICorner", { CornerRadius = UDim.new(1, 0) }, f)
+            return f
+        end
+        local orb = mk("TextButton", { Name = "Orb", Size = UDim2.fromOffset(56, 56), Position = UDim2.new(0, 30, 0.5, 60), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 5 }, gui)
+        local sc = mk("UIScale", { Scale = 0 }, orb)
+        tw(sc, 0.4, { Scale = 1 }, Enum.EasingStyle.Back)
+        local glow = circ(orb, 84, ORO, 1) glow.BackgroundTransparency = 0.88
+        local ring = mk("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(54, 54), BackgroundTransparency = 1, ZIndex = 2 }, orb)
+        mk("UICorner", { CornerRadius = UDim.new(1, 0) }, ring)
+        local rs = mk("UIStroke", { Thickness = 2.5, Color = ORO }, ring)
+        local rg = mk("UIGradient", {
+            Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, ORO), ColorSequenceKeypoint.new(0.5, ROJO), ColorSequenceKeypoint.new(1, ORO) }),
+            Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.55, 0.65), NumberSequenceKeypoint.new(1, 0) }),
+        }, rs)
+        circ(orb, 46, Color3.fromRGB(28, 16, 11), 3)
+        mk("TextLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(30, 30), BackgroundTransparency = 1, Text = "E", TextColor3 = ORO, Font = Enum.Font.GothamBold, TextSize = 24, ZIndex = 6 }, orb)
+
+        -- panel
+        local panel = mk("Frame", { Name = "Panel", Size = UDim2.fromOffset(280, 330), BackgroundColor3 = Color3.fromRGB(28, 16, 11), Visible = false, ZIndex = 20, Active = true }, gui)
+        mk("UICorner", { CornerRadius = UDim.new(0, 14) }, panel)
+        mk("UIStroke", { Thickness = 1.5, Color = Color3.fromRGB(138, 90, 58) }, panel)
+        mk("UIGradient", { Rotation = 35, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(18, 10, 7)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(32, 17, 9)), ColorSequenceKeypoint.new(1, Color3.fromRGB(58, 29, 18)) }) }, panel)
+        local pScale = mk("UIScale", { Scale = 0 }, panel)
+        mk("TextLabel", { Position = UDim2.fromOffset(14, 6), Size = UDim2.new(1, -70, 0, 22), BackgroundTransparency = 1, Text = "Emotes", TextColor3 = ORO, Font = Enum.Font.GothamBold, TextSize = 16, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21 }, panel)
+        local estado = mk("TextLabel", { Position = UDim2.fromOffset(14, 28), Size = UDim2.new(1, -28, 0, 14), BackgroundTransparency = 1, Text = "Elige un emote", TextColor3 = SUB, Font = Enum.Font.Gotham, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 21 }, panel)
+        local cerrar = mk("TextButton", { Position = UDim2.new(1, -36, 0, 7), Size = UDim2.fromOffset(26, 22), BackgroundColor3 = BTN, Text = "X", TextColor3 = TXT, Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false, ZIndex = 21 }, panel)
+        mk("UICorner", { CornerRadius = UDim.new(0, 8) }, cerrar)
+        local buscar = mk("TextBox", { Position = UDim2.fromOffset(12, 48), Size = UDim2.new(1, -92, 0, 28), BackgroundColor3 = BTN, Text = "", PlaceholderText = "Buscar...", PlaceholderColor3 = SUB, TextColor3 = TXT, Font = Enum.Font.Gotham, TextSize = 12, ClearTextOnFocus = false, ZIndex = 21 }, panel)
+        mk("UICorner", { CornerRadius = UDim.new(0, 8) }, buscar)
+        local parar = mk("TextButton", { Position = UDim2.new(1, -74, 0, 48), Size = UDim2.fromOffset(62, 28), BackgroundColor3 = ROJO, Text = "Parar", TextColor3 = TXT, Font = Enum.Font.GothamBold, TextSize = 12, AutoButtonColor = false, ZIndex = 21 }, panel)
+        mk("UICorner", { CornerRadius = UDim.new(0, 8) }, parar)
+        local lista = mk("ScrollingFrame", { Position = UDim2.fromOffset(10, 84), Size = UDim2.new(1, -20, 1, -94), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = ORO, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), ZIndex = 21 }, panel)
+        mk("UIGridLayout", { CellSize = UDim2.new(0.5, -4, 0, 32), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
+        local btns = {}
+        for i, it in ipairs(EM.items) do
+            local b = mk("TextButton", { LayoutOrder = i, BackgroundColor3 = BTN, Text = it.nombre, TextColor3 = TXT, Font = Enum.Font.GothamMedium, TextSize = 11, TextTruncate = Enum.TextTruncate.AtEnd, AutoButtonColor = false, ZIndex = 22 }, lista)
+            mk("UICorner", { CornerRadius = UDim.new(0, 8) }, b)
+            mk("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6) }, b)
+            b.Activated:Connect(function() if EM.actual == it then EM.parar() else EM.reproducir(it) end end)
+            btns[it] = b
+        end
+        EM.refOrb = function(act)
+            estado.Text = act and ("Reproduciendo: " .. act.nombre) or "Elige un emote"
+            for it, b in pairs(btns) do tw(b, 0.2, { BackgroundColor3 = (it == act) and ROJO or BTN }) end
+        end
+        EM.cambio[#EM.cambio + 1] = EM.refOrb
+        EM.refOrb(EM.actual)
+        buscar:GetPropertyChangedSignal("Text"):Connect(function()
+            local q = buscar.Text:lower()
+            for it, b in pairs(btns) do b.Visible = q == "" or it.nombre:lower():find(q, 1, true) ~= nil end
+        end)
+        parar.Activated:Connect(function() EM.parar() end)
+
+        local abierto = false
+        local function colocar()
+            local vp = gui.AbsoluteSize
+            local ap, sz = orb.AbsolutePosition, orb.AbsoluteSize
+            local x = ap.X + sz.X + 10
+            if x + 280 > vp.X - 6 then x = ap.X - 280 - 10 end
+            x = math.clamp(x, 6, math.max(6, vp.X - 286))
+            local y = math.clamp(ap.Y + sz.Y / 2 - 165, 6, math.max(6, vp.Y - 336))
+            panel.Position = UDim2.fromOffset(x, y)
+        end
+        local function abrir(v)
+            abierto = v
+            if v then colocar() panel.Visible = true pScale.Scale = 0 tw(pScale, 0.28, { Scale = 1 }, Enum.EasingStyle.Back)
+            else tw(pScale, 0.18, { Scale = 0 }) task.delay(0.2, function() if not abierto then panel.Visible = false end end) end
+        end
+        cerrar.Activated:Connect(function() abrir(false) end)
+
+        local drag, moved, d0, p0, dIn = false, false, nil, nil, nil
+        orb.InputBegan:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+                drag, moved, dIn, d0, p0 = true, false, input, input.Position, orb.Position
+                tw(sc, 0.12, { Scale = 0.9 })
+                input.Changed:Connect(function()
+                    if input.UserInputState == Enum.UserInputState.End then
+                        drag = false
+                        tw(sc, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
+                        if not moved then abrir(not abierto) end
+                    end
+                end)
+            end
+        end)
+        local mover = UserInputService.InputChanged:Connect(function(input)
+            if drag and dIn and (input == dIn or (input.UserInputType == Enum.UserInputType.MouseMovement and dIn.UserInputType == Enum.UserInputType.MouseButton1)) then
+                local d = input.Position - d0
+                if moved or d.Magnitude > 8 then
+                    moved = true
+                    orb.Position = UDim2.new(p0.X.Scale, p0.X.Offset + d.X, p0.Y.Scale, p0.Y.Offset + d.Y)
+                    if abierto then colocar() end
+                end
+            end
+        end)
+        local t0 = os.clock()
+        local hb = RunService.Heartbeat:Connect(function()
+            if not orb.Parent then return end
+            local t = os.clock() - t0
+            rg.Rotation = (t * 90) % 360
+            glow.BackgroundTransparency = 0.88 + 0.04 * math.sin(t * 2)
+        end)
+        gui.Destroying:Connect(function() hb:Disconnect() mover:Disconnect() end)
+    end
+    function EM.apagar()
+        EM.parar()
+        EM.orbOff()
+        pcall(function() EM.charConn:Disconnect() end)
+    end
+end
+
+local TabEmo = Window:Tab({ Title = "Emotes", Icon = "smile" })
+do
+    local usable = #EM.items > 0
+    parrafo(TabEmo, { Title = "Emotes del juego", Desc = usable and "Elige un emote y se reproduce completo: primero el inicio y despues el loop. Si te mueves o saltas se cancela (los que permiten caminar siguen)." or "No se pudieron leer los emotes de este juego. Entra a una partida de Duelos Bimo y vuelve a ejecutar." })
+    TabEmo:Section({ Title = "Selector" })
+    local dd
+    local PLACE = "Elige un emote..."
+    local vals = { PLACE }
+    if usable then for _, n in ipairs(EM.nombres) do vals[#vals + 1] = n end end
+    dd = TabEmo:Dropdown({ Title = "Elegir emote", Values = vals, Value = PLACE, Callback = function(v)
+        if type(v) == "table" then v = v.Title or v.Name or v[1] end
+        local it = EM.porNombre[tostring(v)]
+        if it then EM.reproducir(it) end
+    end })
+    TabEmo:Button({ Title = "Parar emote", Desc = "Detiene el emote que se esta reproduciendo.", Callback = function() EM.parar() end })
+    TabEmo:Section({ Title = "Boton flotante" })
+    TabEmo:Toggle({ Title = "Activar boton de emote flotante", Desc = "Muestra un orbe con una E. Tocalo para abrir la lista de emotes. Lo puedes mover.", Value = cv("emoteOrb", false), Callback = function(v)
+        set("emoteOrb", v)
+        if v and usable then pcall(EM.orbOn) else EM.orbOff() end
+    end })
+    if cv("emoteOrb", false) and usable then pcall(EM.orbOn) end
+end
+
+-- EFECTOS DE MUERTE: usa el propio sistema del juego (ClientEffects.Apply) sobre un cadaver local del enemigo
+local BX = { on = cv("efectoOn", false), elegido = cv("efectoNombre", "Aleatorio"), nombres = {}, conns = {}, cuerpos = {}, pendiente = 0 }
+do
+    local carp = game:GetService("ReplicatedStorage"):FindFirstChild("Assets")
+    carp = carp and carp:FindFirstChild("Skins")
+    carp = carp and carp:FindFirstChild("Effects")
+    BX.carpeta = carp
+    if carp then
+        for _, c in ipairs(carp:GetChildren()) do
+            if c:IsA("Folder") and c.Name ~= "DefaultEffect" then BX.nombres[#BX.nombres + 1] = c.Name end
+        end
+        table.sort(BX.nombres)
+    end
+    pcall(function()
+        BX.CE = require(game:GetService("ReplicatedStorage").Modules.Effects.ClientEffects)
+    end)
+end
+function BX.nombre()
+    if BX.elegido == "Aleatorio" or BX.elegido == "" then
+        return BX.nombres[math.random(1, math.max(#BX.nombres, 1))]
+    end
+    return BX.elegido
+end
+function BX.cadaver(ch, nombre)
+    if not (BX.CE and ch and nombre) then return false end
+    local arch = ch.Archivable
+    ch.Archivable = true
+    local ok, c = pcall(function() return ch:Clone() end)
+    ch.Archivable = arch
+    if not ok or not c then return false end
+    return BX.aplicar(c, nombre)
+end
+function BX.aplicar(c, nombre)
+    for _, d in ipairs(c:GetDescendants()) do
+        if d:IsA("Script") or d:IsA("LocalScript") then d:Destroy() end
+    end
+    c.Name = "UZ_Cadaver"
+    c.Parent = workspace
+    task.wait(0.15)
+    local ok, err = pcall(BX.CE.Apply, c, nombre)
+    if not ok then warn("[Zeronildev] Efecto de muerte: " .. tostring(err)) end
+    task.delay(9, function() pcall(function() c:Destroy() end) end)
+    return ok
+end
+-- captura los avisos del propio sistema de efectos del juego para saber por que no se ve
+BX.ultimoAviso = nil
+pcall(function()
+    BX.conns[#BX.conns + 1] = game:GetService("LogService").MessageOut:Connect(function(msg)
+        if type(msg) == "string" and (msg:find("[ClientEffects]", 1, true) or msg:find("[Zeronildev] Efecto", 1, true) or msg:find("EffectStages", 1, true)) then
+            BX.ultimoAviso = msg
+        end
+    end)
+end)
+function BX.estado()
+    local RSt = game:GetService("ReplicatedStorage")
+    local txt = {}
+    pcall(function()
+        local CS = require(RSt.Modules.Settings.ClientSettings)
+        txt[#txt + 1] = "DeathEffectsEnabled=" .. tostring(CS.Get("DeathEffectsEnabled"))
+    end)
+    pcall(function()
+        local LS = require(RSt.Modules.Settings.LowSpecMode)
+        txt[#txt + 1] = "LowSpec=" .. tostring(LS.IsActive())
+    end)
+    return table.concat(txt, "  ")
+end
+function BX.probar()
+    BX.ultimoAviso = nil
+    task.delay(1.5, function()
+        local msg = (BX.estado() ~= "" and (BX.estado() .. "\n") or "") .. (BX.ultimoAviso or "El juego no dio ningun aviso de error")
+        pcall(function() WindUI:Notify({ Title = "Efectos (diagnostico)", Content = msg:sub(1, 260), Duration = 8 }) end)
+        print("[Zeronildev] Efectos: " .. msg)
+    end)
+    local ch = lp.Character
+    local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    ch.Archivable = true
+    for _, d in ipairs(ch:GetDescendants()) do pcall(function() d.Archivable = true end) end
+    local ok, c = pcall(function() return ch:Clone() end)
+    if not ok or not c then return end
+    c:PivotTo(hrp.CFrame * CFrame.new(0, 0, -7))
+    BX.aplicar(c, BX.nombre())
+end
+-- usa la copia REAL del cadaver que crea el juego ("LocalCorpse_<nombre>") y le aplica tu efecto
+BX.recientes = {}
+function BX.usar(c)
+    local nombre = BX.nombre()
+    task.delay(0.4, function()
+        if c and c.Parent and BX.on and BX.CE then
+            local ok, err = pcall(BX.CE.Apply, c, nombre)
+            if not ok then warn("[Zeronildev] Efecto de muerte: " .. tostring(err)) end
+        end
+    end)
+end
+function BX.corpseNuevo(c)
+    if not BX.on then return end
+    if type(c.Name) ~= "string" or c.Name:sub(1, 12) ~= "LocalCorpse_" then return end
+    if c.Name == "LocalCorpse_" .. lp.Name then return end
+    if os.clock() - BX.pendiente < 2 then
+        BX.pendiente = 0
+        BX.usar(c)
+    else
+        BX.recientes[#BX.recientes + 1] = { t = os.clock(), c = c }
+    end
+end
+function BX.miBaja()
+    if not BX.on then return end
+    local mejor
+    for i = #BX.recientes, 1, -1 do
+        local d = BX.recientes[i]
+        if os.clock() - d.t < 2 and d.c.Parent then mejor = d break end
+    end
+    BX.recientes = {}
+    if mejor then BX.usar(mejor.c) else BX.pendiente = os.clock() end
+end
+BX.conns[#BX.conns + 1] = workspace.ChildAdded:Connect(function(c) pcall(BX.corpseNuevo, c) end)
+pcall(function()
+    local k = lp:WaitForChild("leaderstats", 5):WaitForChild("Kills", 5)
+    local ultimo = k.Value
+    BX.conns[#BX.conns + 1] = k.Changed:Connect(function(v)
+        if v > ultimo then pcall(BX.miBaja) end
+        ultimo = v
+    end)
+end)
+function BX.apagar()
+    BX.on = false
+    for _, c in ipairs(BX.conns) do pcall(function() c:Disconnect() end) end
+    BX.conns = {}
+    BX.cuerpos = {}
+end
+
+local TabFx = Window:Tab({ Title = "Efectos", Icon = "sparkles" })
+do
+    local usable = BX.CE ~= nil and #BX.nombres > 0
+    parrafo(TabFx, { Title = "Efectos de muerte", Desc = usable and "Cuando matas a un enemigo se reproduce el efecto que elijas sobre su cuerpo, con el propio sistema del juego. Solo lo ves tu." or "No se encontro el sistema de efectos del juego." })
+    TabFx:Toggle({ Title = "Efecto al matar", Desc = "Activa el efecto de muerte en cada baja tuya.", Value = BX.on, Callback = function(v)
+        BX.on = v
+        set("efectoOn", v)
+    end })
+    local vals = { "Aleatorio" }
+    for _, n in ipairs(BX.nombres) do vals[#vals + 1] = n end
+    TabFx:Dropdown({ Title = "Efecto", Values = vals, Value = BX.elegido, Callback = function(v)
+        if type(v) == "table" then v = v.Title or v.Name or v[1] end
+        BX.elegido = tostring(v)
+        set("efectoNombre", BX.elegido)
+    end })
+    TabFx:Button({ Title = "Probar efecto", Desc = "Lo reproduce sobre una copia tuya, frente a ti.", Callback = function() pcall(BX.probar) end })
+end
+
+-- ===== Sonidos de muerte: usa el propio sistema del juego (ClientSettings.KillSoundId) =====
+-- El juego guarda el ID en tu perfil, el servidor lo manda en cada baja y todos los que tengan activados
+-- los sonidos de otros lo escuchan. Aqui solo le entregamos el ID. El juego limita a 3 s y volumen 0.5.
+local TabSnd = Window:Tab({ Title = "Sonidos", Icon = "volume-2" })
+do
+    local SND = { sel = nil, custom = "" }
+    local LISTA = {
+    { Name = "Onichaaan", Id = "114361503583259" },
+    { Name = "Omagaaa", Id = "4496966777" },
+    { Name = "korummm", Id = "119896940405402" },
+    { Name = "FAAAH XD", Id = "92076037937225" },
+    { Name = "Campana meme", Id = "107378927201728" },
+    { Name = "Enrique", Id = "100688006999379" },
+    { Name = "Magia de anime", Id = "109296938403067" },
+    { Name = "Risa anime", Id = "93739527256723" },
+    { Name = "Gemido", Id = "94981264286350" },
+    { Name = "Magic 2", Id = "100507897550384" },
+    { Name = "OwO", Id = "71942674274967" },
+    { Name = "SEMPAI >.<", Id = "115498703521334" },
+    { Name = "Ahhh:3", Id = "83559496188823" },
+    { Name = "ñyaa >//~//<", Id = "78798011197804" },
+    { Name = "Mambo", Id = "138707899268973" },
+    { Name = "Risa Kris R", Id = "115130762552595" },
+    { Name = "Love me", Id = "121009930223707" },
+    { Name = "Ay me la clavaste", Id = "126659750825724" },
+    { Name = "Domidios", Id = "132837271823305" },
+    { Name = "Boyka", Id = "74574513441226" },
+    { Name = "Headshot", Id = "130456049552264" },
+    { Name = "Cry", Id = "7574780072" },
+    { Name = "Sukuna", Id = "6590147536" },
+    { Name = "Winn", Id = "122080570329927" },
+    { Name = "Risa", Id = "265201042" },
+    { Name = "Rap", Id = "5105682046" },
+    { Name = "Retro", Id = "132366334" },
+    { Name = "Don't cry", Id = "8649450925" },
+    { Name = "Satanas", Id = "101254981022989" },
+    { Name = "Kawai", Id = "120345946057070" },
+    { Name = "Risa del diablo", Id = "136836262702948" },
+    { Name = "Keloke wawa", Id = "96602245694452" },
+    { Name = "Nyanya", Id = "118411731959994" },
+    { Name = "Nose", Id = "132299219675383" },
+    { Name = "Peruano", Id = "6303941872" },
+    { Name = "Nose 2", Id = "88723755620447" },
+    { Name = "Nose 3", Id = "6325779988" },
+    { Name = "Nose 4", Id = "8647630325" },
+    { Name = "Nose 5", Id = "130872755070144" },
+    { Name = "Nose 6", Id = "79483465409103" },
+    }
+    local function CS()
+        local ok, m = pcall(function() return require(game:GetService("ReplicatedStorage").Modules.Settings.ClientSettings) end)
+        return ok and type(m) == "table" and m or nil
+    end
+    local function aviso(t)
+        pcall(function() WindUI:Notify({ Title = "Sonidos", Content = t, Duration = 3 }) end)
+    end
+    local function aplicar(id)
+        id = tostring(id or ""):gsub("%D", "")
+        local cs = CS()
+        if not cs then aviso("No se encontro el sistema de sonidos del juego.") return false end
+        if id ~= "" and (#id < 5 or #id > 19) then aviso("ID invalido (solo numeros).") return false end
+        pcall(cs.Set, "KillSoundId", id)
+        local okG, actual = pcall(cs.Get, "KillSoundId")
+        if not (okG and actual == id) then
+            aviso("El juego no acepto ese ID.")
+            return false
+        end
+        -- confirma con el servidor (es el que manda el sonido en cada baja)
+        task.spawn(function()
+            task.wait(1.5)
+            local okM, meta = pcall(function() return require(game:GetService("ReplicatedStorage").Network.meta_client) end)
+            if not (okM and type(meta) == "table" and meta.GetClientSettings) then return end
+            local okS, r = pcall(function() return game:GetService("HttpService"):JSONDecode(meta.GetClientSettings.Invoke()) end)
+            if okS and type(r) == "table" then
+                if tostring(r.KillSoundId or "") == id then
+                    aviso(id == "" and "Sonido quitado (confirmado por el servidor)." or "Guardado en el servidor: " .. id)
+                else
+                    aviso("El servidor no guardo el sonido. Intenta otra vez.")
+                end
+            end
+        end)
+        return true
+    end
+    local function nombres()
+        local l = { "Ninguno" }
+        for _, x in ipairs(LISTA) do l[#l + 1] = x.Name end
+        return l
+    end
+    local function idDe(nombre)
+        for _, x in ipairs(LISTA) do if x.Name == nombre then return x.Id end end
+    end
+    local function reproducir(id)
+        local snd = Instance.new("Sound")
+        snd.SoundId = "rbxassetid://" .. tostring(id)
+        snd.Volume = 0.5
+        pcall(function() snd.PlaybackRegionsEnabled = true snd.PlaybackRegion = NumberRange.new(0, 3) end)
+        snd.Parent = game:GetService("SoundService")
+        snd:Play()
+        task.delay(3.2, function() pcall(function() snd:Destroy() end) end)
+    end
+    parrafo(TabSnd, { Title = "Sonido al matar", Desc = "Elige un sonido o pega un ID. Lo aplica el propio juego: se guarda en tu perfil y los demas jugadores lo escuchan cuando matas. Maximo 3 segundos." })
+    SND.sel = cv("killSoundNombre", "Ninguno")
+    if type(SND.sel) ~= "string" then SND.sel = "Ninguno" end
+    TabSnd:Dropdown({ Title = "Sonido", Values = nombres(), Value = SND.sel, Callback = function(v)
+        if type(v) == "table" then v = v.Title or v.Name or v[1] end
+        v = tostring(v)
+        if v == "Ninguno" then
+            SND.sel = v set("killSoundNombre", v)
+            if aplicar("") then set("killSoundId", "") end
+            return
+        end
+        local id = idDe(v)
+        if not id then return end
+        SND.sel = v set("killSoundNombre", v)
+        if aplicar(id) then set("killSoundId", id) aviso("Sonido aplicado: " .. tostring(v)) end
+    end })
+    TabSnd:Input({ Title = "ID personalizado", Placeholder = "Solo numeros (ID de Roblox)", Callback = function(t)
+        SND.custom = tostring(t or "")
+        -- al terminar de escribir se aplica solo (asi no depende del orden de toques)
+        local id = SND.custom:gsub("%D", "")
+        if #id >= 5 and #id <= 19 and aplicar(id) then set("killSoundId", id) end
+    end })
+    TabSnd:Button({ Title = "Aplicar sonido", Desc = "Pone como tu sonido de muerte el ID que escribiste o, si no hay, el sonido elegido.", Callback = function()
+        local id = SND.custom:gsub("%D", "")
+        if id == "" and SND.sel and SND.sel ~= "Ninguno" then id = idDe(SND.sel) or "" end
+        if id == "" then aviso("Elige un sonido o escribe un ID.") return end
+        if aplicar(id) then set("killSoundId", id) aviso("Sonido aplicado.") end
+    end })
+    TabSnd:Button({ Title = "Probar sonido", Desc = "Lo escuchas solo tu, ahora.", Callback = function()
+        local id = SND.custom:gsub("%D", "")
+        if id == "" and SND.sel and SND.sel ~= "Ninguno" then id = idDe(SND.sel) or "" end
+        if id == "" then aviso("Elige un sonido o escribe un ID.") return end
+        pcall(reproducir, id)
+    end })
+    TabSnd:Button({ Title = "Quitar mi sonido", Desc = "Vuelve a no tener sonido de muerte.", Callback = function()
+        if aplicar("") then set("killSoundId", "") aviso("Sonido quitado.") end
+    end })
+    TabSnd:Slider({ Title = "Volumen del sonido de muerte", Value = { Min = 0, Max = 1, Default = cv("killSoundVol", 1) }, Step = 0.05, Callback = function(v)
+        set("killSoundVol", v)
+        local cs = CS()
+        if cs then pcall(cs.Set, "KillSoundVolume", v) end
+    end })
+    TabSnd:Toggle({ Title = "Escuchar los sonidos de otros", Desc = "El ajuste del propio juego para oir los sonidos de muerte de los demas.", Value = cv("killSoundOtros", true), Callback = function(v)
+        set("killSoundOtros", v)
+        local cs = CS()
+        if cs then pcall(cs.Set, "OthersKillSoundsEnabled", v) end
+    end })
+    -- vuelve a poner tu sonido guardado cuando el juego termina de cargar tu perfil
+    task.spawn(function()
+        local guardado = cv("killSoundId", "")
+        if guardado == "" then return end
+        local cs = CS()
+        if not cs then return end
+        local t0 = os.clock()
+        while os.clock() - t0 < 20 and not (cs.IsHydrated and cs.IsHydrated()) do task.wait(0.5) end
+        task.wait(0.5)
+        pcall(cs.Set, "KillSoundId", guardado)
+    end)
+end
+
+local TabCreador = Window:Tab({ Title = "Creador", Icon = "solar:info-circle-bold" })
+do
+    local CREADOR = { Nombre = "Zeronildev", Rol = "Creador de Zeronildev Hub", TikTok = "@zeronildev2", Discord = "https://discord.gg/h9yQN5WjB", FotoId = "126127732399369" }
+    local foto = "rbxassetid://" .. CREADOR.FotoId
+    pcall(function()
+        local o = game:GetObjects("rbxassetid://" .. CREADOR.FotoId)[1]
+        if o and (o:IsA("Decal") or o:IsA("Texture")) then
+            local id = tostring(o.Texture):match("id=(%d+)") or tostring(o.Texture):match("rbxassetid://(%d+)")
+            if id then foto = "rbxassetid://" .. id end
+        end
+    end)
+    parrafo(TabCreador, {
+        Title = CREADOR.Nombre,
+        Desc = CREADOR.Rol .. (CREADOR.TikTok ~= "" and ("\nTikTok: " .. CREADOR.TikTok) or "") .. (CREADOR.Discord ~= "" and ("\nDiscord: " .. CREADOR.Discord) or ""),
+        Image = foto, ImageSize = 64,
+    })
+    parrafo(TabCreador, { Title = "Agradecimientos", Desc = "Muchas gracias a esos que se quedaron cuando nada funcionaba, cuando apenas comenzaba, y tambien a los que usan los scripts." })
+end
+
+local TabUpd = Window:Tab({ Title = "Updates", Icon = "bell" })
+TabUpd:Paragraph({ Title = "Última actualización", Desc = "v5.5  •  12 de diciembre de 2026" })
+TabUpd:Section({ Title = "Nuevas cosas agregadas" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v5.5", Desc = "<font color='#FFEE00'>+Macro (Legit y Potente)\n+Aimlock para celular</font>\n<font color='#3DDC84'>+ESP más fino: cubo, nombre y distancia\n+Usuarios en línea junto al nombre del hub</font>" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v5.0", Desc = "<font color='#3DDC84'>+Silent Aim fixed\n+Auto Shoot fixed\n+Triggerbot fixed</font>\n<font color='#FFEE00'>!Aimlock is PC only for now</font>" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v4.5", Desc = "<font color='#3DDC84'>+Silent Aim corrected and improved\n+Auto Shoot corrected and improved</font>\n<font color='#FF5A5A'>-Show teammates</font>" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v4.0", Desc = "<font color='#3DDC84'>+Aimlock (ayuda al Triggerbot): pega la camara al enemigo mas cercano a tu mira; solo funciona con el shiftlock puesto y el arma en la mano, con ajuste de fuerza y FOV\n+Pestaña Sonidos: elige un sonido de muerte de la lista o pega un ID; lo aplica el propio juego y los demas lo escuchan cuando matas\n+Boton Probar sonido, volumen y opcion para oir o no los sonidos de otros</font>\n<font color='#FFD166'>~Aimlock estable con enemigos que saltan y se suelta cuando mueves la camara</font>" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v3.0", Desc = "<font color='#3DDC84'>+Auto Shoot: si un disparo no salía, ahora reintenta rápido en vez de esperar otros segundos</font>\n<font color='#3DDC84'>+ESP: enemigos en morado y compañeros en verde oscuro</font>\n<font color='#3DDC84'>+Auto Shoot mas potente: sin limite de distancia, revisa cabeza/torso si una parte esta tapada y dispara un frame despues de poner el shiftlock</font>" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v2.2", Desc = "<font color='#3DDC84'>+Pestaña Efectos: ahora usa el cadaver real del juego al matar (selector y boton Probar)</font>" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v2.0", Desc = "<font color='#3DDC84'>+Silent Aim y Auto Shoot ahora cuentan con o sin shiftlock</font>\n<font color='#3DDC84'>+Pestaña Teclas para PC: elige tu tecla para abrir la UI y activar cada opcion</font>\n<font color='#3DDC84'>+Pestaña Emotes: usa los emotes del juego (inicio + loop) desde un selector dentro de la UI</font>\n<font color='#3DDC84'>+Boton de emote flotante: un orbe con E que abre la lista de emotes, con el mismo diseño de la UI</font>" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub  v1.0", Desc = "<font color='#3DDC84'>+Triggerbot con FOV oculto</font>\n<font color='#3DDC84'>+Pestaña de Inicio con perfil, servidor y FPS Boost</font>\n<font color='#3DDC84'>+Silent Aim, Auto Shoot y ESP</font>\n<font color='#3DDC84'>+Tema, fondo y orb de Duelos</font>\n<font color='#3DDC84'>+Aviso cuando el servidor confirma una kill</font>" })
+TabUpd:Section({ Title = "Creditos" })
+TabUpd:Paragraph({ Title = "Zeronildev Hub", Desc = "By Zeronildev" })
+
+genv.UZ_apagarBimo = function()
+    pcall(function() if genv.UZ_macroApagar then genv.UZ_macroApagar() end end)
+    AS.on, AS.silent, ESP.on = false, false, false
+    AS.al.on = false
+    pcall(function() if genv.UZ_alConn then genv.UZ_alConn:Disconnect() genv.UZ_alConn = nil end end)
+    pcall(function() RunService:UnbindFromRenderStep("UZAimlockBimo") end)
+    AS.alm.on = false
+    pcall(function() if genv.UZ_almConn then genv.UZ_almConn:Disconnect() genv.UZ_almConn = nil end end)
+    pcall(function() RunService:UnbindFromRenderStep("UZAimlockMovil") end)
+    pcall(function() if genv.UZ_almGui then genv.UZ_almGui:Destroy() genv.UZ_almGui = nil end end)
+    genv.UZ_tgt = nil
+    pcall(function() conexion:Disconnect() end)
+    pcall(function() espConn:Disconnect() end)
+    pcall(function() espGui:Destroy() end)
+    pcall(function() espGui2:Destroy() end)
+    for _, o in ipairs(pool) do if o.sq then pcall(function() o.sq:Remove() o.dt:Remove() end) end end
+    pcall(function() tbGui:Destroy() end)
+    TB.on = false
+    pcall(genv.UZ_boostStop or function() end)
+    pcall(function() if genv.UZ_teclasConn then genv.UZ_teclasConn:Disconnect() genv.UZ_teclasConn = nil end end)
+    pcall(EM.apagar)
+    pcall(BX.apagar)
+    end
+genv.__UWU_STOP = function()
+    pcall(genv.UZ_apagarBimo)
+    pcall(function() Window:Destroy() end)
+end
+pcall(function() TabInicio:Select() end)
+pcall(function() WindUI:Notify({ Title = "Zeronildev Hub", Content = "Duelos Bimo " .. VERSION .. " cargado", Duration = 4 }) end)
